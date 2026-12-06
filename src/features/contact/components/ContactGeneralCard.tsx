@@ -5,6 +5,7 @@ import { CONTACT_TEXT } from '../constants'
 
 export function ContactGeneralCard() {
   const titleId = useId()
+
   return (
     <aside
       aria-labelledby={titleId}

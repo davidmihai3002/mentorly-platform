@@ -1,5 +1,5 @@
-import { useId } from 'react'
 import { cn } from 'cn'
+import { useId } from 'react'
 import { AppLink } from '@/components/navigation'
 import { ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS, ROUTES } from '@/constants'
 import type { LegalClosing } from '../types'
@@ -10,6 +10,7 @@ type LegalClosingCardProps = {
 
 export function LegalClosingCard({ closing }: LegalClosingCardProps) {
   const titleId = useId()
+
   return (
     <aside
       aria-labelledby={titleId}

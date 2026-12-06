@@ -1,5 +1,5 @@
-import { useId } from 'react'
 import { cn } from 'cn'
+import { useId } from 'react'
 import { LAYOUT_CONTAINER_CLASS } from '@/constants'
 import { CONTACT_CHANNELS, CONTACT_TEXT } from '../constants'
 import { ContactChannelCard } from './ContactChannelCard'
@@ -8,6 +8,7 @@ import { ContactGeneralCard } from './ContactGeneralCard'
 
 export function ContactPage() {
   const titleId = useId()
+
   return (
     <div className={cn(LAYOUT_CONTAINER_CLASS, 'flex flex-col gap-10 py-10 sm:py-14')}>
       <title>{CONTACT_TEXT.pageTitle}</title>
