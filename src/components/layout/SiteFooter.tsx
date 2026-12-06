@@ -1,4 +1,5 @@
 import { cn } from 'cn'
+import { AppLink } from '@/components/navigation'
 import { FOOTER_LINKS, LAYOUT_CONTAINER_CLASS, SITE_TEXT } from '@/constants'
 
 export function SiteFooter() {
@@ -14,13 +15,13 @@ export function SiteFooter() {
 
         <nav aria-label={SITE_TEXT.footerNavLabel} className="flex items-center gap-5">
           {FOOTER_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+            <AppLink
+              key={link.to}
+              to={link.to}
               className="rounded-sm text-link transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
             >
               {link.label}
-            </a>
+            </AppLink>
           ))}
         </nav>
       </div>

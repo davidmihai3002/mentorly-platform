@@ -32,6 +32,18 @@ export const router = createBrowserRouter([
             lazy: lazyPage(() => import('@/features/landing'), 'ReviewsPage'),
           },
           {
+            path: ROUTES.contact,
+            lazy: lazyPage(() => import('@/features/contact'), 'ContactPage'),
+          },
+          {
+            path: ROUTES.terms,
+            lazy: lazyPage(() => import('@/features/legal'), 'TermsPage'),
+          },
+          {
+            path: ROUTES.privacy,
+            lazy: lazyPage(() => import('@/features/legal'), 'PrivacyPage'),
+          },
+          {
             path: ROUTES.partners,
             lazy: lazyPage(() => import('@/features/landing'), 'PartnersPage'),
           },
