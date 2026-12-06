@@ -1,1 +1,1 @@
-export { TermsPage } from './components'
+export { PrivacyPage, TermsPage } from './components'
