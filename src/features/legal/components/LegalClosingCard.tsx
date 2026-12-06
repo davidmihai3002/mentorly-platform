@@ -1,0 +1,28 @@
+import { cn } from 'cn'
+import { AppLink } from '@/components/navigation'
+import { ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS, ROUTES } from '@/constants'
+import type { LegalClosing } from '../types'
+
+type LegalClosingCardProps = {
+  closing: LegalClosing
+}
+
+export function LegalClosingCard({ closing }: LegalClosingCardProps) {
+  return (
+    <aside
+      aria-labelledby="legal-closing-title"
+      className="flex flex-col items-start gap-3 rounded-[16px] bg-selected p-6"
+    >
+      <h2 id="legal-closing-title" className="text-xl font-bold text-foreground">
+        {closing.title}
+      </h2>
+      <p className="text-sm leading-[1.6] text-link-muted">{closing.text}</p>
+      <AppLink
+        to={ROUTES.contact}
+        className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS, 'mt-1 min-h-10 px-10 text-sm')}
+      >
+        {closing.cta}
+      </AppLink>
+    </aside>
+  )
+}

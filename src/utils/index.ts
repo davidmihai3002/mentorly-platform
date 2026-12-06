@@ -23,3 +23,4 @@ export {
   toMinutes,
   zonedTimeToUtc,
 } from './datetime'
+export { formatPosition } from './formatPosition'
