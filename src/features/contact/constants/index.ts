@@ -1,0 +1,8 @@
+export {
+  CONTACT_CHANNELS,
+  CONTACT_ERRORS,
+  CONTACT_FIELD_CLASS,
+  CONTACT_LIMITS,
+  CONTACT_ROLES,
+  CONTACT_TEXT,
+} from './contact.constants'
