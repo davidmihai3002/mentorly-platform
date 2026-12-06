@@ -30,9 +30,9 @@ export const NAV_LINKS = [
 ] as const
 
 export const FOOTER_LINKS = [
-  { label: 'Contact', href: '#contact' },
-  { label: 'Confidențialitate', href: '#confidentialitate' },
-  { label: 'Termeni și condiții', href: '#termeni-si-conditii' },
+  { label: 'Contact', to: ROUTES.contact },
+  { label: 'Confidențialitate', to: ROUTES.privacy },
+  { label: 'Termeni și condiții', to: ROUTES.terms },
 ] as const
 
 export const NOT_FOUND_TEXT = {
