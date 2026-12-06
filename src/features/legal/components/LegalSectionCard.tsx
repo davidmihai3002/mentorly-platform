@@ -9,17 +9,12 @@ type LegalSectionCardProps = {
 }
 
 export function LegalSectionCard({ section, backLabel, tone }: LegalSectionCardProps) {
-  const titleId = `${section.id}-title`
-
   return (
     <section
       id={section.id}
-      aria-labelledby={titleId}
       className={cn(LEGAL_CARD_CLASS, 'flex scroll-mt-24 flex-col gap-4 p-5 sm:p-6')}
     >
-      <h2 id={titleId} className="text-xl leading-[1.25] font-bold text-foreground">
-        {section.title}
-      </h2>
+      <h2 className="text-xl leading-[1.25] font-bold text-foreground">{section.title}</h2>
       {section.items.map((item) => (
         <div key={item.title} className="flex flex-col gap-1">
           <h3

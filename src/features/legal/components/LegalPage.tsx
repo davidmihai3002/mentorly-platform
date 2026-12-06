@@ -20,7 +20,6 @@ export function LegalPage({ content, sectionIds }: LegalPageProps) {
     <div className={cn(LAYOUT_CONTAINER_CLASS, 'flex flex-col gap-10 py-10 sm:py-14')}>
       <title>{content.pageTitle}</title>
       <LegalHero
-        titleId="legal-title"
         eyebrow={content.eyebrow}
         title={content.title}
         subtitle={content.subtitle}

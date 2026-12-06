@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { cn } from 'cn'
 import { LAYOUT_CONTAINER_CLASS } from '@/constants'
 import { CONTACT_CHANNELS, CONTACT_TEXT } from '../constants'
@@ -6,6 +7,7 @@ import { ContactForm } from './ContactForm'
 import { ContactGeneralCard } from './ContactGeneralCard'
 
 export function ContactPage() {
+  const titleId = useId()
   return (
     <div className={cn(LAYOUT_CONTAINER_CLASS, 'flex flex-col gap-10 py-10 sm:py-14')}>
       <title>{CONTACT_TEXT.pageTitle}</title>
@@ -21,9 +23,9 @@ export function ContactPage() {
         </p>
       </header>
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <section aria-labelledby="contact-channels-title" className="flex flex-col gap-4">
+        <section aria-labelledby={titleId} className="flex flex-col gap-4">
           <header className="flex flex-col gap-1">
-            <h2 id="contact-channels-title" className="text-2xl font-bold text-foreground">
+            <h2 id={titleId} className="text-2xl font-bold text-foreground">
               {CONTACT_TEXT.channelsTitle}
             </h2>
             <p className="text-sm text-muted-foreground">{CONTACT_TEXT.channelsHint}</p>

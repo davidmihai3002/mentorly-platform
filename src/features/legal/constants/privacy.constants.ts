@@ -206,6 +206,7 @@ export const PRIVACY_PAGE: LegalPageContent = {
     text: 'Pentru date personale, suport și remedieri:',
     email: 'remedieri@mentorly.ro',
     phone: '+40 744 920 351',
+    phoneHref: 'tel:+40744920351',
     note: 'Nu vindem datele tale personale.',
   },
   closing: {

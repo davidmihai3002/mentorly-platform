@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { contactSchema } from '../schemas'
@@ -20,10 +21,13 @@ export function useContactForm() {
     defaultValues: EMPTY_CONTACT_VALUES,
   })
 
-  const submit = form.handleSubmit(() => {
-    setIsSent(true)
-    form.reset(EMPTY_CONTACT_VALUES)
-  })
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    setIsSent(false)
+    return form.handleSubmit(() => {
+      setIsSent(true)
+      form.reset(EMPTY_CONTACT_VALUES)
+    })(event)
+  }
 
   return { form, submit, isSent }
 }

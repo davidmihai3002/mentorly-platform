@@ -1,21 +1,27 @@
 import { useEffect, useState } from 'react'
 import { LEGAL_SECTION_OBSERVER_MARGIN } from '../constants'
+import { getFirstVisibleId } from '../utils'
 
 export function useActiveSection(ids: readonly string[]): string | undefined {
   const [activeId, setActiveId] = useState(ids[0])
 
   useEffect(() => {
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((element): element is HTMLElement => element !== null)
+    const visibleIds = new Set<string>()
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting)
-        if (visible) setActiveId(visible.target.id)
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibleIds.add(entry.target.id)
+          else visibleIds.delete(entry.target.id)
+        })
+        const firstVisible = getFirstVisibleId(ids, visibleIds)
+        if (firstVisible) setActiveId(firstVisible)
       },
       { rootMargin: LEGAL_SECTION_OBSERVER_MARGIN },
     )
-    elements.forEach((element) => observer.observe(element))
+    ids
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null)
+      .forEach((element) => observer.observe(element))
     return () => observer.disconnect()
   }, [ids])
 

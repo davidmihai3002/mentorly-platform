@@ -1,14 +1,16 @@
+import { useId } from 'react'
 import { AppLink } from '@/components/navigation'
 import { ROUTES } from '@/constants'
 import { CONTACT_TEXT } from '../constants'
 
 export function ContactGeneralCard() {
+  const titleId = useId()
   return (
     <aside
-      aria-labelledby="contact-general-title"
+      aria-labelledby={titleId}
       className="flex flex-col gap-2 rounded-[16px] border border-link/15 bg-selected p-5"
     >
-      <h3 id="contact-general-title" className="text-[17px] font-bold text-foreground">
+      <h3 id={titleId} className="text-[17px] font-bold text-foreground">
         {CONTACT_TEXT.generalTitle}
       </h3>
       <p className="text-sm leading-[1.45] text-link-muted">{CONTACT_TEXT.generalText}</p>

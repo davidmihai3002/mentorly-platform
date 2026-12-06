@@ -18,6 +18,7 @@ export type LegalHelp = {
   readonly email: string
   readonly secondaryEmail?: string
   readonly phone?: string
+  readonly phoneHref?: string
   readonly note?: string
   readonly cta?: string
 }

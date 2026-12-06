@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { cn } from 'cn'
 import { AppLink } from '@/components/navigation'
 import { ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS, ROUTES } from '@/constants'
@@ -8,12 +9,13 @@ type LegalClosingCardProps = {
 }
 
 export function LegalClosingCard({ closing }: LegalClosingCardProps) {
+  const titleId = useId()
   return (
     <aside
-      aria-labelledby="legal-closing-title"
+      aria-labelledby={titleId}
       className="flex flex-col items-start gap-3 rounded-[16px] bg-selected p-6"
     >
-      <h2 id="legal-closing-title" className="text-xl font-bold text-foreground">
+      <h2 id={titleId} className="text-xl font-bold text-foreground">
         {closing.title}
       </h2>
       <p className="text-sm leading-[1.6] text-link-muted">{closing.text}</p>

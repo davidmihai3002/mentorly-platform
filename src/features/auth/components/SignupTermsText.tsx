@@ -18,7 +18,7 @@ export function SignupTermsText() {
         onClick={handleLegalLinkClick}
       >
         {SIGNUP_TEXT.termsLink}
-        <span className="sr-only">{SITE_TEXT.opensInNewTab}</span>
+        <span className="sr-only"> {SITE_TEXT.opensInNewTab}</span>
       </a>{' '}
       {SIGNUP_TEXT.termsMiddle}{' '}
       <a
@@ -29,7 +29,7 @@ export function SignupTermsText() {
         onClick={handleLegalLinkClick}
       >
         {SIGNUP_TEXT.privacyLink}
-        <span className="sr-only">{SITE_TEXT.opensInNewTab}</span>
+        <span className="sr-only"> {SITE_TEXT.opensInNewTab}</span>
       </a>
       .
     </>
