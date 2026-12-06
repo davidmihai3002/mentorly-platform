@@ -43,3 +43,11 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Screen            | Desktop                                    | Mobile                                   |
 | ----------------- | ------------------------------------------ | ---------------------------------------- |
 | Înscriere cursant | ![](auth-backend/inregistrare-desktop.jpg) | ![](auth-backend/inregistrare-mobil.jpg) |
+
+## Legal and contact pages
+
+| Screen              | Desktop                                          | Mobile                                         |
+| ------------------- | ------------------------------------------------ | ---------------------------------------------- |
+| Contact             | ![](legal-contact/contact-desktop.jpg)           | ![](legal-contact/contact-mobil.jpg)           |
+| Termeni și condiții | ![](legal-contact/termeni-desktop.jpg)           | ![](legal-contact/termeni-mobil.jpg)           |
+| Confidențialitate   | ![](legal-contact/confidentialitate-desktop.jpg) | ![](legal-contact/confidentialitate-mobil.jpg) |
