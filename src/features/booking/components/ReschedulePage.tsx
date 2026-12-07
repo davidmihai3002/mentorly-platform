@@ -36,6 +36,7 @@ export function ReschedulePage() {
   const navigate = useNavigate()
   const messageId = useId()
   const [isSameSlot, setIsSameSlot] = useState(false)
+  const [isConfirming, setIsConfirming] = useState(false)
   const previousDate = previous ? parseIsoDate(previous.date) : undefined
   const previousSlot = previous
     ? { start: previous.start, end: getSlotEnd(previous.start) }
@@ -54,11 +55,12 @@ export function ReschedulePage() {
   }
 
   function confirm() {
-    if (!mentor || !selection || !previous) return
+    if (isConfirming || !mentor || !selection || !previous) return
     if (selection.date === previous.date && selection.start === previous.start) {
       setIsSameSlot(true)
       return
     }
+    setIsConfirming(true)
     navigate(buildBookingPath(ROUTES.rescheduleConfirmed, mentor.id, selection, previous), {
       state: checkout,
       viewTransition: true,
@@ -93,6 +95,7 @@ export function ReschedulePage() {
           <button
             type="button"
             onClick={confirm}
+            disabled={isConfirming}
             className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS)}
           >
             {RESCHEDULE_TEXT.confirm}

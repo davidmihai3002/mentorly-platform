@@ -19,7 +19,7 @@ type PaymentFormProps = {
 }
 
 export function PaymentForm({ amount, backLink, onPaid }: PaymentFormProps) {
-  const { form, submit } = usePaymentForm(onPaid)
+  const { form, submit, isProcessing } = usePaymentForm(onPaid)
   const { errors } = form.formState
 
   return (
@@ -137,7 +137,12 @@ export function PaymentForm({ amount, backLink, onPaid }: PaymentFormProps) {
           </p>
         )}
       </div>
-      <button type="submit" className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS)}>
+      <button
+        type="submit"
+        disabled={isProcessing}
+        aria-disabled={isProcessing || undefined}
+        className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS, 'disabled:opacity-70')}
+      >
         {PAYMENT_TEXT.pay(amount)}
       </button>
       <p className="text-[11px] text-muted-foreground">{PAYMENT_TEXT.cardNote}</p>
