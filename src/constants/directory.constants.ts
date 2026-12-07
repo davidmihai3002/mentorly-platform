@@ -168,3 +168,5 @@ export const MENTOR_SCHEDULES: Readonly<Record<AvailabilityId, readonly WeeklySl
     { weekday: 0, start: '10:00', end: '12:00' },
   ],
 }
+
+export const SESSION_DURATION_MINUTES = 60

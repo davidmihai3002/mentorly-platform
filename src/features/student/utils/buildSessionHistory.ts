@@ -1,4 +1,4 @@
-import { SHORT_MONTH_NAMES, WEEKDAY_NAMES } from '@/constants'
+import { SESSION_DURATION_MINUTES, SHORT_MONTH_NAMES, WEEKDAY_NAMES } from '@/constants'
 import type { WeeklySlot } from '@/types'
 import {
   addDays,
@@ -9,7 +9,7 @@ import {
   nextWeekdayDate,
   toIsoDate,
 } from '@/utils'
-import { DEMO_SESSION_TITLES, SESSION_DURATION_MINUTES, STUDENT_PROFILE_TEXT } from '../constants'
+import { DEMO_SESSION_TITLES, STUDENT_PROFILE_TEXT } from '../constants'
 import type { SessionEntry } from '../types'
 
 function toDayParts(date: Date): Pick<SessionEntry, 'day' | 'month'> {

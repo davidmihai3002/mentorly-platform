@@ -111,8 +111,6 @@ export const LEARNING_GOALS: readonly LearningGoal[] = [
   { title: 'Portofoliu și interviu', detail: 'Urmează · țintă: 3 decembrie', status: 'planned' },
 ]
 
-export const SESSION_DURATION_MINUTES = 60
-
 export const DEMO_SESSION_TITLES = {
   upcoming: 'Code review & integrare API',
   completed: 'Testarea componentelor React',

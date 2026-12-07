@@ -12,8 +12,16 @@ export type EarningsMonth = {
 
 export type UpcomingSession = {
   readonly when: string
+  readonly date: string
   readonly student: string
   readonly topic: string
+}
+
+export type DemoSession = {
+  readonly student: string
+  readonly topic: string
+  readonly weekOffset: number
+  readonly start: string
 }
 
 export type WeekDay = {

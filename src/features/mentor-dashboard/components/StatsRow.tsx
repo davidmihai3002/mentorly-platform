@@ -1,6 +1,11 @@
-import { DASHBOARD_TEXT, SECTION_IDS, STATS } from '../constants'
+import { DASHBOARD_TEXT, SECTION_IDS } from '../constants'
+import type { StatCard } from '../types'
 
-export function StatsRow() {
+type StatsRowProps = {
+  stats: readonly StatCard[]
+}
+
+export function StatsRow({ stats }: StatsRowProps) {
   return (
     <section
       id={SECTION_IDS.overview}
@@ -8,7 +13,7 @@ export function StatsRow() {
       className="scroll-mt-24"
     >
       <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {STATS.map((stat) => (
+        {stats.map((stat) => (
           <div
             key={stat.label}
             className="flex flex-col gap-1 rounded-[16px] border border-border bg-card p-4"

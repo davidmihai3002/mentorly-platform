@@ -1,4 +1,4 @@
-import { LOCALE } from '@/constants'
+import { LOCALE, SHORT_MONTH_NAMES } from '@/constants'
 
 const LONG_DATE_FORMAT = new Intl.DateTimeFormat(LOCALE, {
   weekday: 'long',
@@ -38,4 +38,16 @@ export function formatShortDay(date: Date): string {
 
 export function formatMonthTitle(year: number, month: number): string {
   return capitalize(MONTH_TITLE_FORMAT.format(new Date(year, month, 1)))
+}
+
+export function formatShortDayMonth(date: Date): string {
+  return `${date.getDate()} ${SHORT_MONTH_NAMES[date.getMonth()] ?? ''}`.toLocaleUpperCase(LOCALE)
+}
+
+export function formatDayRange(start: Date, end: Date): string {
+  const isSameMonth =
+    start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth()
+  return isSameMonth
+    ? `${start.getDate()}–${formatDayMonth(end)}`
+    : `${formatDayMonth(start)} – ${formatDayMonth(end)}`
 }
