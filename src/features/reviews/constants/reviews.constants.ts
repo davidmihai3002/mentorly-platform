@@ -1,3 +1,4 @@
+import { formatCharacters } from '../utils/formatCharacters'
 import type { CriterionId, DetailedReview, ReviewFilterId, ReviewSortId } from '../types'
 
 export const CRITERIA: readonly {
@@ -58,8 +59,10 @@ export const WRITE_REVIEW_TEXT = {
   ratingSummary: (value: number, label: string) => `${value} din 5 · ${label}`,
   ratingWords: ['', 'Slab', 'Acceptabil', 'Bine', 'Foarte bine', 'Excelent'],
   ratingRequired: 'Alege o notă de la 1 la 5.',
-  commentTooShort: 'Scrie cel puțin 30 de caractere.',
-  commentTooLong: 'Comentariul poate avea cel mult 1000 de caractere.',
+  commentTooShort: (length: number, min: number) =>
+    `Mai scrie cel puțin ${formatCharacters(min - length)} (${length}/${min}). Spune ce ți-a fost util concret.`,
+  commentTooLong: (length: number, max: number) =>
+    `Ai depășit limita cu ${formatCharacters(length - max)} (${length}/${max}). Scurtează comentariul.`,
   consentRequired: 'Confirmă că recenzia poate fi afișată.',
 } as const
 

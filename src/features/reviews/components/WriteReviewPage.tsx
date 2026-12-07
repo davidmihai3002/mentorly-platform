@@ -102,13 +102,18 @@ export function WriteReviewPage() {
           })}
         </fieldset>
         <div className="flex flex-col gap-2">
-          <label htmlFor={commentId} className="text-[13px] font-semibold text-foreground">
+          <label
+            htmlFor={commentId}
+            className={cn(
+              'text-[13px] font-semibold',
+              errors.comment ? 'text-destructive' : 'text-foreground',
+            )}
+          >
             {WRITE_REVIEW_TEXT.commentLabel} {WRITE_REVIEW_TEXT.required}
           </label>
           <textarea
             id={commentId}
             rows={3}
-            maxLength={REVIEW_LIMITS.maxComment}
             placeholder={WRITE_REVIEW_TEXT.commentPlaceholder}
             aria-invalid={Boolean(errors.comment) || undefined}
             aria-describedby={commentDescription}
