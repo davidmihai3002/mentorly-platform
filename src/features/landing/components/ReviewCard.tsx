@@ -1,7 +1,7 @@
 import { cn } from 'cn'
 import { RatingStars } from '@/components'
 import { LANDING_CARD_CLASS, MAX_RATING, REVIEWS_TEXT } from '../constants'
-import { formatPosition } from '../utils'
+import { formatPosition } from '@/utils'
 import type { Review } from '../types'
 import { PersonAvatar } from './PersonAvatar'
 

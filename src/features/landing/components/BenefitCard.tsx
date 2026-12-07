@@ -1,7 +1,7 @@
 import { cn } from 'cn'
 import { useId } from 'react'
 import { LANDING_CARD_CLASS } from '../constants'
-import { formatPosition } from '../utils'
+import { formatPosition } from '@/utils'
 import type { Benefit } from '../types'
 import { ArrowLink } from './ArrowLink'
 

@@ -50,3 +50,10 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | ---------------- | ------------------------------------------------------- | ----------------------------------------------------- |
 | Înscriere mentor | ![](mentor-google-auth/inregistrare-mentor-desktop.jpg) | ![](mentor-google-auth/inregistrare-mentor-mobil.jpg) |
 | Aplicare mentor  | ![](mentor-google-auth/aplicare-mentor-desktop.jpg)     | ![](mentor-google-auth/aplicare-mentor-mobil.jpg)     |
+## Legal and contact pages
+
+| Screen              | Desktop                                          | Mobile                                         |
+| ------------------- | ------------------------------------------------ | ---------------------------------------------- |
+| Contact             | ![](legal-contact/contact-desktop.jpg)           | ![](legal-contact/contact-mobil.jpg)           |
+| Termeni și condiții | ![](legal-contact/termeni-desktop.jpg)           | ![](legal-contact/termeni-mobil.jpg)           |
+| Confidențialitate   | ![](legal-contact/confidentialitate-desktop.jpg) | ![](legal-contact/confidentialitate-mobil.jpg) |

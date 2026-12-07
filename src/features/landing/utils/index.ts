@@ -1,1 +1,0 @@
-export { formatPosition } from './formatPosition'
