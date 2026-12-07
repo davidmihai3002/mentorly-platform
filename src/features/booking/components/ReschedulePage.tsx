@@ -10,7 +10,7 @@ import {
   ROUTES,
 } from '@/constants'
 import { BOOKING_CARD_CLASS, MESSAGE_MAX_LENGTH, RESCHEDULE_TEXT } from '../constants'
-import { useBookingContext, useCheckoutState } from '../hooks'
+import { useBookedSlots, useBookingContext, useCheckoutState } from '../hooks'
 import type { BookingSelection } from '../types'
 import {
   buildBookingPath,
@@ -26,12 +26,13 @@ import { MonthCalendar } from './MonthCalendar'
 import { SlotPanel } from './SlotPanel'
 
 export function ReschedulePage() {
+  const booked = useBookedSlots()
   const checkout = useCheckoutState()
   const { mentor, selection: requested, previous } = useBookingContext()
   const selection =
-    mentor && requested && isSelectionBookable(mentor, requested)
+    mentor && requested && isSelectionBookable(mentor, requested, booked)
       ? requested
-      : mentor && findFirstBookable(mentor)
+      : mentor && findFirstBookable(mentor, booked)
   const navigate = useNavigate()
   const messageId = useId()
   const [isSameSlot, setIsSameSlot] = useState(false)
@@ -76,7 +77,7 @@ export function ReschedulePage() {
         <MonthCalendar
           mentor={mentor}
           selectedDate={selection.date}
-          onSelect={(iso) => select({ date: iso, start: getFirstFreeStart(mentor, iso) })}
+          onSelect={(iso) => select({ date: iso, start: getFirstFreeStart(mentor, iso, booked) })}
         />
         <SlotPanel
           mentor={mentor}

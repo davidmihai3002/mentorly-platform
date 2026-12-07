@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router'
 import { AppLink } from '@/components'
 import { ROUTES } from '@/constants'
 import { BOOKING_CARD_CLASS, PAYMENT_TEXT, SUMMARY_TEXT } from '../constants'
-import { useBookingContext } from '../hooks'
+import { useBookedSlots, useBookingContext } from '../hooks'
 import type { CheckoutState } from '../types'
 import { buildBookingPath, getSlotEnd, isSelectionBookable } from '../utils'
 import { BookingNotFound } from './BookingNotFound'
@@ -14,12 +14,13 @@ import { OrderLine } from './OrderLine'
 import { PaymentForm } from './PaymentForm'
 
 export function PaymentPage() {
+  const booked = useBookedSlots()
   const { mentor, selection } = useBookingContext()
   const navigate = useNavigate()
   const date = selection ? parseIsoDate(selection.date) : undefined
   const slot = selection ? { start: selection.start, end: getSlotEnd(selection.start) } : undefined
 
-  if (!mentor || !selection || !date || !slot || !isSelectionBookable(mentor, selection))
+  if (!mentor || !selection || !date || !slot || !isSelectionBookable(mentor, selection, booked))
     return <BookingNotFound />
 
   const price = formatLei(mentor.pricePerSession)

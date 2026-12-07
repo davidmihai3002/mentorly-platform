@@ -9,7 +9,7 @@ import {
 } from '@/constants'
 import { getMentorProfilePath } from '@/utils'
 import { BOOKING_TEXT } from '../constants'
-import { useBookingContext } from '../hooks'
+import { useBookedSlots, useBookingContext } from '../hooks'
 import type { BookingSelection } from '../types'
 import {
   buildBookingPath,
@@ -24,11 +24,12 @@ import { MonthCalendar } from './MonthCalendar'
 import { SlotPanel } from './SlotPanel'
 
 export function BookingPage() {
+  const booked = useBookedSlots()
   const { mentor, selection: requested } = useBookingContext()
   const selection =
-    mentor && requested && isSelectionBookable(mentor, requested)
+    mentor && requested && isSelectionBookable(mentor, requested, booked)
       ? requested
-      : mentor && findFirstBookable(mentor)
+      : mentor && findFirstBookable(mentor, booked)
   const navigate = useNavigate()
 
   if (!mentor || !selection) return <BookingNotFound />
@@ -52,7 +53,7 @@ export function BookingPage() {
         <MonthCalendar
           mentor={mentor}
           selectedDate={selection.date}
-          onSelect={(iso) => select({ date: iso, start: getFirstFreeStart(mentor, iso) })}
+          onSelect={(iso) => select({ date: iso, start: getFirstFreeStart(mentor, iso, booked) })}
         />
         <SlotPanel
           mentor={mentor}
