@@ -1,11 +1,16 @@
 import { SectionCard } from '@/components'
-import { DASHBOARD_TEXT, SECTION_IDS, WEEK } from '../constants'
+import { DASHBOARD_TEXT, SECTION_IDS } from '../constants'
+import type { DashboardWeek } from '../types'
 
-export function WeekCard() {
+type WeekCardProps = {
+  week: DashboardWeek
+}
+
+export function WeekCard({ week }: WeekCardProps) {
   return (
-    <SectionCard id={SECTION_IDS.calendar} title={DASHBOARD_TEXT.weekTitle}>
+    <SectionCard id={SECTION_IDS.calendar} title={week.title}>
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
-        {WEEK.map((day) => (
+        {week.days.map((day) => (
           <li
             key={day.label}
             className="flex flex-col gap-1 rounded-[12px] border border-border bg-background/60 p-2.5"

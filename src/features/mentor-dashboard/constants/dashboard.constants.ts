@@ -1,4 +1,4 @@
-import type { DemoSession, EarningsMonth, StatCard, StudentRow, WeekDay } from '../types'
+import type { DemoSession, EarningsMonth, StatCard, StudentRow } from '../types'
 
 export const SECTION_IDS = {
   overview: 'privire-de-ansamblu',
@@ -31,7 +31,6 @@ export const DASHBOARD_TEXT = {
   upcomingTitle: 'Următoarele sesiuni',
   upcomingStatLabel: 'Sesiuni viitoare',
   manageCalendar: 'Gestionează calendarul',
-  weekTitle: '23–29 noiembrie',
   noSessions: 'Fără sesiuni',
   studentsTitle: 'Cursanții mei',
   studentActionContext: (student: string) => ` · ${student}`,
@@ -60,14 +59,16 @@ export const DEMO_UPCOMING_SESSIONS: readonly DemoSession[] = [
   { student: 'Irina T.', topic: 'Testare frontend', weekOffset: 1, start: '18:00' },
 ]
 
-export const WEEK: readonly WeekDay[] = [
-  { label: 'Lun 23', entries: ['18:00 · Andreea', '19:00 · Radu'] },
-  { label: 'Mar 24', entries: [] },
-  { label: 'Mie 25', entries: [] },
-  { label: 'Joi 26', entries: ['19:00 · Liber', '20:00 · Liber'] },
-  { label: 'Vin 27', entries: [] },
-  { label: 'Sâm 28', entries: [] },
-  { label: 'Dum 29', entries: [] },
+export const WEEK_DAY_LABELS = ['Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm', 'Dum'] as const
+
+export const DEMO_WEEK_ENTRIES: readonly (readonly string[])[] = [
+  ['18:00 · Andreea', '19:00 · Radu'],
+  [],
+  [],
+  ['19:00 · Liber', '20:00 · Liber'],
+  [],
+  [],
+  [],
 ]
 
 export const MY_STUDENTS: readonly StudentRow[] = [

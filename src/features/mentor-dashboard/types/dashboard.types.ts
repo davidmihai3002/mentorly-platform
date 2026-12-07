@@ -34,3 +34,8 @@ export type StudentRow = {
   readonly progress: string
   readonly action: string
 }
+
+export type DashboardWeek = {
+  readonly title: string
+  readonly days: readonly WeekDay[]
+}

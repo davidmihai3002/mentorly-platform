@@ -11,7 +11,7 @@ import { WeekCard } from './WeekCard'
 export function MentorDashboardPage() {
   const { user } = useSession()
   const firstName = user?.firstName ?? DASHBOARD_TEXT.fallbackName
-  const { upcoming, stats } = useDashboardSchedule()
+  const { upcoming, stats, week } = useDashboardSchedule()
 
   return (
     <div className="flex flex-col gap-5">
@@ -22,7 +22,7 @@ export function MentorDashboardPage() {
         <EarningsCard />
         <UpcomingSessionsCard sessions={upcoming} />
       </div>
-      <WeekCard />
+      <WeekCard week={week} />
       <StudentsCard />
     </div>
   )
