@@ -1,8 +1,11 @@
 import { cn } from 'cn'
+import { useMemo } from 'react'
 import { AppLink, SectionCard } from '@/components'
-import { getBookingPath } from '@/utils'
+import { MENTOR_SCHEDULES } from '@/constants'
+import { getBookingPath, nowInTimeZone } from '@/utils'
 import type { DirectoryMentor } from '@/types'
-import { SESSION_HISTORY, STUDENT_PROFILE_TEXT } from '../constants'
+import { STUDENT_PROFILE_TEXT } from '../constants'
+import { buildSessionHistory } from '../utils'
 import { QuickRating } from './QuickRating'
 import { SessionDetailsDialog } from './SessionDetailsDialog'
 
@@ -13,10 +16,15 @@ type SessionsCardProps = {
 const SESSION_TITLE_CLASS = 'text-[13px] font-semibold text-foreground'
 
 export function SessionsCard({ mentor }: SessionsCardProps) {
+  const sessions = useMemo(
+    () => buildSessionHistory(MENTOR_SCHEDULES[mentor.availability][0], nowInTimeZone()),
+    [mentor.availability],
+  )
+
   return (
     <SectionCard title={STUDENT_PROFILE_TEXT.sessionsTitle}>
       <ul className="flex flex-col gap-3">
-        {SESSION_HISTORY.map((session) => (
+        {sessions.map((session) => (
           <li key={`${session.day}-${session.title}`} className="flex items-center gap-3">
             <span className="grid w-11 shrink-0 place-items-center rounded-[10px] bg-selected py-1 text-link">
               <span className="text-lg leading-none font-bold">{session.day}</span>
