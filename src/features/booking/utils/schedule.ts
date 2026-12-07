@@ -2,6 +2,7 @@ import { MENTOR_SCHEDULES } from '@/constants'
 import type { DirectoryMentor } from '@/types'
 import type { BookingSelection, CalendarDay, TimeSlot } from '../types'
 import {
+  DAYS_PER_WEEK,
   formatMinutes,
   MINUTES_PER_HOUR,
   nowInTimeZone,
@@ -14,7 +15,6 @@ import { BOOKING_WINDOW_DAYS, daysBetween, isWithinBookingWindow } from './dates
 import { toSlotKey } from './slotKey'
 
 const SLOT_MINUTES = 60
-const DAYS_PER_WEEK = 7
 const NO_BOOKINGS: ReadonlySet<string> = new Set()
 
 function isDemoBusy(date: Date, slotIndex: number): boolean {

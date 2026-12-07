@@ -140,7 +140,6 @@ export function PaymentForm({ amount, backLink, onPaid }: PaymentFormProps) {
       <button
         type="submit"
         disabled={isProcessing}
-        aria-disabled={isProcessing || undefined}
         className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS, 'disabled:opacity-70')}
       >
         {PAYMENT_TEXT.pay(amount)}

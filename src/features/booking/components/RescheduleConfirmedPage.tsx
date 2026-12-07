@@ -12,6 +12,7 @@ import {
   useBookingContext,
   useCalendarDownload,
   useCheckoutState,
+  useIsRescheduled,
   useRecordBooking,
 } from '../hooks'
 import { buildBookingPath, getSlotEnd } from '../utils'
@@ -24,7 +25,8 @@ export function RescheduleConfirmedPage() {
   const checkout = useCheckoutState()
   const { mentor, selection, previous } = useBookingContext()
   const downloadCalendar = useCalendarDownload()
-  useRecordBooking({ mentorId: mentor?.id, selection, previous, isConfirmed: true })
+  const isRescheduled = useIsRescheduled()
+  useRecordBooking({ mentorId: mentor?.id, selection, previous, isConfirmed: isRescheduled })
   const date = selection ? parseIsoDate(selection.date) : undefined
   const previousDate = previous ? parseIsoDate(previous.date) : undefined
   const slot = selection ? { start: selection.start, end: getSlotEnd(selection.start) } : undefined

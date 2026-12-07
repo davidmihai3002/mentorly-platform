@@ -23,7 +23,9 @@ export function subscribeToBookedSlots(listener: Listener): () => void {
 }
 
 export function bookSlot(mentorId: string, selection: BookingSelection): void {
-  update(new Set([...bookedSlots, toSlotKey(mentorId, selection.date, selection.start)]))
+  const key = toSlotKey(mentorId, selection.date, selection.start)
+  if (bookedSlots.has(key)) return
+  update(new Set([...bookedSlots, key]))
 }
 
 export function moveBooking(
@@ -32,6 +34,8 @@ export function moveBooking(
   next: BookingSelection,
 ): void {
   const previousKey = toSlotKey(mentorId, previous.date, previous.start)
+  const nextKey = toSlotKey(mentorId, next.date, next.start)
+  if (!bookedSlots.has(previousKey) && bookedSlots.has(nextKey)) return
   const kept = [...bookedSlots].filter((key) => key !== previousKey)
-  update(new Set([...kept, toSlotKey(mentorId, next.date, next.start)]))
+  update(new Set([...kept, nextKey]))
 }

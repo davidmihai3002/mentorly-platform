@@ -62,7 +62,7 @@ export function ReschedulePage() {
     }
     setIsConfirming(true)
     navigate(buildBookingPath(ROUTES.rescheduleConfirmed, mentor.id, selection, previous), {
-      state: checkout,
+      state: { ...checkout, isRescheduled: true },
       viewTransition: true,
     })
   }

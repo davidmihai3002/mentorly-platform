@@ -123,11 +123,13 @@ export function WriteReviewPage() {
           <p id={commentHintId} className="text-[11px] text-muted-foreground">
             {WRITE_REVIEW_TEXT.commentHint}
           </p>
-          {errors.comment && (
-            <p id={commentErrorId} className="text-xs font-medium text-destructive">
-              {errors.comment.message}
-            </p>
-          )}
+          <p
+            id={commentErrorId}
+            aria-live="polite"
+            className="text-xs font-medium text-destructive empty:hidden"
+          >
+            {errors.comment?.message}
+          </p>
         </div>
         <div className="flex flex-col gap-1">
           <label className="flex items-start gap-2 text-xs text-foreground">
