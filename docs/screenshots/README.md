@@ -58,3 +58,11 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Contact             | ![](legal-contact/contact-desktop.jpg)           | ![](legal-contact/contact-mobil.jpg)           |
 | Termeni și condiții | ![](legal-contact/termeni-desktop.jpg)           | ![](legal-contact/termeni-mobil.jpg)           |
 | Confidențialitate   | ![](legal-contact/confidentialitate-desktop.jpg) | ![](legal-contact/confidentialitate-mobil.jpg) |
+
+## Tester bugs round 1
+
+| Screen                       | Desktop                                         | Mobile                                        |
+| ---------------------------- | ----------------------------------------------- | --------------------------------------------- |
+| Sesiuni și istoric (cursant) | ![](tester-bugs-1/sesiuni-cursant-desktop.jpg)  | ![](tester-bugs-1/sesiuni-cursant-mobil.jpg)  |
+| Dashboard mentor             | ![](tester-bugs-1/dashboard-mentor-desktop.jpg) | ![](tester-bugs-1/dashboard-mentor-mobil.jpg) |
+| Recenzie – eroare comentariu | ![](tester-bugs-1/recenzie-eroare-desktop.jpg)  | ![](tester-bugs-1/recenzie-eroare-mobil.jpg)  |
