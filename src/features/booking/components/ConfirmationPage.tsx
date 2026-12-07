@@ -8,7 +8,12 @@ import {
   ROUTES,
 } from '@/constants'
 import { BOOKING_CARD_CLASS, BOOKING_TAG_CLASS, CONFIRMATION_TEXT } from '../constants'
-import { useBookingContext, useCalendarDownload, useCheckoutState } from '../hooks'
+import {
+  useBookingContext,
+  useCalendarDownload,
+  useCheckoutState,
+  useRecordBooking,
+} from '../hooks'
 import { buildBookingPath, getSessionTopic, getSlotEnd } from '../utils'
 import { BookingNotFound } from './BookingNotFound'
 import { BookingPageHeader } from './BookingPageHeader'
@@ -18,6 +23,7 @@ export function ConfirmationPage() {
   const { mentor, selection } = useBookingContext()
   const checkout = useCheckoutState()
   const downloadCalendar = useCalendarDownload()
+  useRecordBooking({ mentorId: mentor?.id, selection, isConfirmed: checkout !== undefined })
   const date = selection ? parseIsoDate(selection.date) : undefined
   const slot = selection ? { start: selection.start, end: getSlotEnd(selection.start) } : undefined
 
