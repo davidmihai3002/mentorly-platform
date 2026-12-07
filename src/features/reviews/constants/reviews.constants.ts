@@ -133,3 +133,5 @@ export const UNAVAILABLE_TEXT = {
   text: 'Linkul poate fi greșit sau profilul a fost mutat.',
   back: 'Înapoi la căutare',
 } as const
+
+export const VERTICAL_ARROW_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown']
