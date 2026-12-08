@@ -15,7 +15,7 @@ export function HomePage() {
       aria-labelledby="home-title"
       className={cn(
         LAYOUT_CONTAINER_CLASS,
-        'grid flex-1 items-center gap-10 py-10 lg:min-h-[494px] lg:grid-cols-[427px_1fr] lg:items-start lg:gap-6 lg:py-0',
+        'grid flex-1 content-center items-center gap-10 py-10 lg:min-h-[494px] lg:grid-cols-[427px_1fr] lg:items-start lg:gap-6',
       )}
     >
       <title>{HOME_TEXT.pageTitle}</title>
