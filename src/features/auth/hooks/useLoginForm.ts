@@ -35,6 +35,7 @@ export function useLoginForm() {
       auth = await login(values)
     } catch (error) {
       form.setError('root', { message: getLoginError(error) })
+      form.setFocus('password')
       return
     }
     signIn(auth)
