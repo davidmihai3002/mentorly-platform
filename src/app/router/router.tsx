@@ -105,23 +105,23 @@ export const router = createBrowserRouter([
             lazy: lazyPage(() => import('@/features/reviews'), 'MentorReviewsPage'),
           },
           {
+            path: ROUTES.quiz,
+            lazy: lazyPage(() => import('@/features/quiz'), 'QuizPage'),
+          },
+          {
+            path: ROUTES.quizResults,
+            lazy: lazyPage(() => import('@/features/quiz'), 'QuizResultsPage'),
+          },
+          {
+            path: ROUTES.topMentors,
+            lazy: lazyPage(() => import('@/features/quiz'), 'TopMentorsPage'),
+          },
+          {
             element: <RequireRole role="MENTEE" />,
             children: [
               {
                 path: ROUTES.student,
                 lazy: lazyPage(() => import('@/features/student'), 'StudentProfilePage'),
-              },
-              {
-                path: ROUTES.quiz,
-                lazy: lazyPage(() => import('@/features/quiz'), 'QuizPage'),
-              },
-              {
-                path: ROUTES.quizResults,
-                lazy: lazyPage(() => import('@/features/quiz'), 'QuizResultsPage'),
-              },
-              {
-                path: ROUTES.topMentors,
-                lazy: lazyPage(() => import('@/features/quiz'), 'TopMentorsPage'),
               },
               {
                 path: ROUTES.booking,
