@@ -7,15 +7,21 @@ export { formatScore } from './formatScore'
 export { formatLei } from './formatLei'
 export { getFirstName } from './getFirstName'
 export {
+  addDays,
   addMinutes,
+  DAYS_PER_WEEK,
   formatDayMonth,
+  formatDayRange,
   formatDayMonthYear,
   formatLongDate,
   formatMinutes,
   formatMonthTitle,
   formatShortDay,
+  formatShortDayMonth,
   formatTimeRange,
+  getWeekDates,
   MINUTES_PER_HOUR,
+  nextWeekdayDate,
   nowInTimeZone,
   parseIsoDate,
   startOfToday,

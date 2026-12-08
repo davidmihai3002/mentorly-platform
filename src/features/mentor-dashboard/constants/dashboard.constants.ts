@@ -1,4 +1,4 @@
-import type { EarningsMonth, StatCard, StudentRow, UpcomingSession, WeekDay } from '../types'
+import type { DemoSession, EarningsMonth, StatCard, StudentRow } from '../types'
 
 export const SECTION_IDS = {
   overview: 'privire-de-ansamblu',
@@ -29,8 +29,8 @@ export const DASHBOARD_TEXT = {
   monthColumn: 'Luna',
   amountColumn: 'Sumă',
   upcomingTitle: 'Următoarele sesiuni',
+  upcomingStatLabel: 'Sesiuni viitoare',
   manageCalendar: 'Gestionează calendarul',
-  weekTitle: '23–29 noiembrie',
   noSessions: 'Fără sesiuni',
   studentsTitle: 'Cursanții mei',
   studentActionContext: (student: string) => ` · ${student}`,
@@ -38,7 +38,6 @@ export const DASHBOARD_TEXT = {
 
 export const STATS: readonly StatCard[] = [
   { label: 'Câștig brut · noiembrie', value: '2.400 lei', detail: '12 sesiuni finalizate' },
-  { label: 'Sesiuni viitoare', value: '3', detail: '23–30 noiembrie' },
   { label: 'Cursanți activi', value: '3 / 4', detail: '1 loc liber' },
   { label: 'Evaluare generală', value: '4,9 / 5', detail: '24 de recenzii' },
 ]
@@ -50,20 +49,26 @@ export const EARNINGS: readonly EarningsMonth[] = [
   { month: 'Nov', fullMonth: 'Noiembrie', amount: 2400 },
 ]
 
-export const UPCOMING_SESSIONS: readonly UpcomingSession[] = [
-  { when: '23 NOV · 18:00–19:00', student: 'Andreea Marin', topic: 'Code review & API' },
-  { when: '23 NOV · 19:00–20:00', student: 'Radu S.', topic: 'Arhitectură React' },
-  { when: '30 NOV · 18:00–19:00', student: 'Irina T.', topic: 'Testare frontend' },
+export const DEMO_SESSION_WEEKDAY = 1
+
+export const UPCOMING_STAT_POSITION = 1
+
+export const DEMO_UPCOMING_SESSIONS: readonly DemoSession[] = [
+  { student: 'Andreea Marin', topic: 'Code review & API', weekOffset: 0, start: '18:00' },
+  { student: 'Radu S.', topic: 'Arhitectură React', weekOffset: 0, start: '19:00' },
+  { student: 'Irina T.', topic: 'Testare frontend', weekOffset: 1, start: '18:00' },
 ]
 
-export const WEEK: readonly WeekDay[] = [
-  { label: 'Lun 23', entries: ['18:00 · Andreea', '19:00 · Radu'] },
-  { label: 'Mar 24', entries: [] },
-  { label: 'Mie 25', entries: [] },
-  { label: 'Joi 26', entries: ['19:00 · Liber', '20:00 · Liber'] },
-  { label: 'Vin 27', entries: [] },
-  { label: 'Sâm 28', entries: [] },
-  { label: 'Dum 29', entries: [] },
+export const WEEK_DAY_LABELS = ['Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm', 'Dum'] as const
+
+export const DEMO_WEEK_ENTRIES: readonly (readonly string[])[] = [
+  ['18:00 · Andreea', '19:00 · Radu'],
+  [],
+  [],
+  ['19:00 · Liber', '20:00 · Liber'],
+  [],
+  [],
+  [],
 ]
 
 export const MY_STUDENTS: readonly StudentRow[] = [

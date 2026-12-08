@@ -8,7 +8,13 @@ import {
   ROUTES,
 } from '@/constants'
 import { BOOKING_CARD_CLASS, BOOKING_TAG_CLASS, RESCHEDULE_TEXT } from '../constants'
-import { useBookingContext, useCheckoutState, useCalendarDownload } from '../hooks'
+import {
+  useBookingContext,
+  useCalendarDownload,
+  useCheckoutState,
+  useIsRescheduled,
+  useRecordBooking,
+} from '../hooks'
 import { buildBookingPath, getSlotEnd } from '../utils'
 import { BookingNotFound } from './BookingNotFound'
 import { BookingPageHeader } from './BookingPageHeader'
@@ -19,6 +25,8 @@ export function RescheduleConfirmedPage() {
   const checkout = useCheckoutState()
   const { mentor, selection, previous } = useBookingContext()
   const downloadCalendar = useCalendarDownload()
+  const isRescheduled = useIsRescheduled()
+  useRecordBooking({ mentorId: mentor?.id, selection, previous, isConfirmed: isRescheduled })
   const date = selection ? parseIsoDate(selection.date) : undefined
   const previousDate = previous ? parseIsoDate(previous.date) : undefined
   const slot = selection ? { start: selection.start, end: getSlotEnd(selection.start) } : undefined

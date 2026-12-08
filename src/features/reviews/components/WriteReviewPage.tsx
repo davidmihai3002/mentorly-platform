@@ -102,13 +102,18 @@ export function WriteReviewPage() {
           })}
         </fieldset>
         <div className="flex flex-col gap-2">
-          <label htmlFor={commentId} className="text-[13px] font-semibold text-foreground">
+          <label
+            htmlFor={commentId}
+            className={cn(
+              'text-[13px] font-semibold',
+              errors.comment ? 'text-destructive' : 'text-foreground',
+            )}
+          >
             {WRITE_REVIEW_TEXT.commentLabel} {WRITE_REVIEW_TEXT.required}
           </label>
           <textarea
             id={commentId}
             rows={3}
-            maxLength={REVIEW_LIMITS.maxComment}
             placeholder={WRITE_REVIEW_TEXT.commentPlaceholder}
             aria-invalid={Boolean(errors.comment) || undefined}
             aria-describedby={commentDescription}
@@ -118,11 +123,13 @@ export function WriteReviewPage() {
           <p id={commentHintId} className="text-[11px] text-muted-foreground">
             {WRITE_REVIEW_TEXT.commentHint}
           </p>
-          {errors.comment && (
-            <p id={commentErrorId} className="text-xs font-medium text-destructive">
-              {errors.comment.message}
-            </p>
-          )}
+          <p
+            id={commentErrorId}
+            aria-live="polite"
+            className="text-xs font-medium text-destructive empty:hidden"
+          >
+            {errors.comment?.message}
+          </p>
         </div>
         <div className="flex flex-col gap-1">
           <label className="flex items-start gap-2 text-xs text-foreground">

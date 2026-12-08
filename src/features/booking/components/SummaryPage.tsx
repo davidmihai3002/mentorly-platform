@@ -9,7 +9,7 @@ import {
   ROUTES,
 } from '@/constants'
 import { BOOKING_CARD_CLASS, BOOKING_TAG_CLASS, SUMMARY_TEXT } from '../constants'
-import { useBookingContext } from '../hooks'
+import { useBookedSlots, useBookingContext } from '../hooks'
 import { buildBookingPath, getSessionTopic, getSlotEnd, isSelectionBookable } from '../utils'
 import { BookingNotFound } from './BookingNotFound'
 import { BookingPageHeader } from './BookingPageHeader'
@@ -17,11 +17,12 @@ import { BookingSteps } from './BookingSteps'
 import { OrderLine } from './OrderLine'
 
 export function SummaryPage() {
+  const booked = useBookedSlots()
   const { mentor, selection } = useBookingContext()
   const date = selection ? parseIsoDate(selection.date) : undefined
   const slot = selection ? { start: selection.start, end: getSlotEnd(selection.start) } : undefined
 
-  if (!mentor || !selection || !date || !slot || !isSelectionBookable(mentor, selection))
+  if (!mentor || !selection || !date || !slot || !isSelectionBookable(mentor, selection, booked))
     return <BookingNotFound />
 
   const topic = getSessionTopic(mentor)

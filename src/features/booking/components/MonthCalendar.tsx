@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import type { DirectoryMentor } from '@/types'
 import { BOOKING_CARD_CLASS, BOOKING_TEXT } from '../constants'
+import { useBookedSlots } from '../hooks'
 import { buildMonthGrid, lastBookableDay } from '../utils'
 
 type MonthCalendarProps = {
@@ -18,7 +19,8 @@ export function MonthCalendar({ mentor, selectedDate, onSelect }: MonthCalendarP
   const today = startOfToday()
   const initial = parseIsoDate(selectedDate) ?? today
   const [view, setView] = useState({ year: initial.getFullYear(), month: initial.getMonth() })
-  const days = buildMonthGrid(mentor, view.year, view.month, today)
+  const booked = useBookedSlots()
+  const days = buildMonthGrid(mentor, view.year, view.month, booked, today)
   const isCurrentMonth = view.year === today.getFullYear() && view.month === today.getMonth()
   const lastDay = lastBookableDay(today)
   const isLastMonth = view.year === lastDay.getFullYear() && view.month === lastDay.getMonth()

@@ -1,8 +1,9 @@
 import { cn } from 'cn'
 import { Star } from 'lucide-react'
+import type { KeyboardEvent } from 'react'
 import { useId } from 'react'
 import type { UseFormRegisterReturn } from 'react-hook-form'
-import { REVIEW_LIMITS, WRITE_REVIEW_TEXT } from '../constants'
+import { REVIEW_LIMITS, VERTICAL_ARROW_KEYS, WRITE_REVIEW_TEXT } from '../constants'
 
 type StarRatingInputProps = {
   legend: string
@@ -12,6 +13,10 @@ type StarRatingInputProps = {
   size?: 'sm' | 'lg'
   isLegendVisible?: boolean
   summary?: string
+}
+
+function handleStarKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+  if (VERTICAL_ARROW_KEYS.includes(event.key)) event.preventDefault()
 }
 
 const STAR_VALUES = Array.from({ length: REVIEW_LIMITS.maxStars }, (_, index) => index + 1)
@@ -44,6 +49,7 @@ export function StarRatingInput({
               checked={value === star}
               aria-label={WRITE_REVIEW_TEXT.starLabel(star)}
               aria-invalid={Boolean(error) || undefined}
+              onKeyDown={handleStarKeyDown}
               className="sr-only"
               {...registration}
             />

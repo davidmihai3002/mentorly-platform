@@ -6,7 +6,7 @@ import {
   TIME_ZONE,
   TIME_ZONE_LABEL,
 } from '@/constants'
-import type { GoalStatus, LearningGoal, SessionEntry, StudentDetails } from '../types'
+import type { GoalStatus, LearningGoal, StudentDetails } from '../types'
 
 export const STUDENT_PROFILE_TEXT = {
   pageTitle: 'Profilul meu de cursant – Mentorly',
@@ -57,6 +57,8 @@ export const STUDENT_PROFILE_TEXT = {
   sessionReschedule: 'Reprogramează sesiunea',
   sessionBookExtra: 'Rezervă o sesiune suplimentară',
   sessionBack: 'Înapoi la spațiul meu',
+  sessionOnline: 'Online',
+  sessionCompleted: 'Finalizată',
   quickRating: 'Evaluare rapidă',
   quickRatingContext: (session: string) => `: ${session}`,
   quickRatingTitle: 'Alege evaluarea',
@@ -109,26 +111,10 @@ export const LEARNING_GOALS: readonly LearningGoal[] = [
   { title: 'Portofoliu și interviu', detail: 'Urmează · țintă: 3 decembrie', status: 'planned' },
 ]
 
-export const SESSION_HISTORY: readonly SessionEntry[] = [
-  {
-    day: '23',
-    month: 'Noi',
-    title: 'Code review & integrare API',
-    meta: 'Luni · 18:00–19:00 · Online',
-    upcoming: {
-      date: '2026-11-23',
-      start: '18:00',
-      label: 'Luni, 23 noiembrie 2026 · 18:00–19:00',
-    },
-  },
-  {
-    day: '16',
-    month: 'Noi',
-    title: 'Testarea componentelor React',
-    meta: 'Luni · 18:00–19:00 · Finalizată',
-    isRateable: true,
-  },
-]
+export const DEMO_SESSION_TITLES = {
+  upcoming: 'Code review & integrare API',
+  completed: 'Testarea componentelor React',
+} as const
 
 export const ACTIVE_MENTOR_ID = 'mihai-popescu'
 

@@ -12,3 +12,5 @@ export {
 export { buildBookingPath } from './bookingPaths'
 export { getSessionTopic } from './getSessionTopic'
 export { buildCalendarFile } from './buildCalendarFile'
+export { toSlotKey } from './slotKey'
+export { isRescheduleState } from './isRescheduleState'

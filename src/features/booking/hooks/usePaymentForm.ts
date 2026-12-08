@@ -24,6 +24,7 @@ export function usePaymentForm(onPaid: (details: CheckoutState) => void) {
   })
 
   const submit = form.handleSubmit((values) => {
+    if (form.formState.isSubmitSuccessful) return
     onPaid({
       email: values.email,
       firstName: getFirstName(values.cardholder),
@@ -31,5 +32,7 @@ export function usePaymentForm(onPaid: (details: CheckoutState) => void) {
     })
   })
 
-  return { form, submit }
+  const { isSubmitting, isSubmitSuccessful } = form.formState
+
+  return { form, submit, isProcessing: isSubmitting || isSubmitSuccessful }
 }

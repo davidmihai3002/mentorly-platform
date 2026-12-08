@@ -37,6 +37,9 @@ export const REVIEWS_PAGE_TEXT = {
   shown: (shown: number, total: number) => `${shown} din ${total} recenzii afișate`,
 } as const
 
+const WRITE_REVIEW_CHARACTERS = (count: number) =>
+  count === 1 ? '1 caracter' : `${count} caractere`
+
 export const WRITE_REVIEW_TEXT = {
   pageTitle: 'Scrie o recenzie – Mentorly',
   title: 'Cum a fost experiența ta?',
@@ -58,8 +61,10 @@ export const WRITE_REVIEW_TEXT = {
   ratingSummary: (value: number, label: string) => `${value} din 5 · ${label}`,
   ratingWords: ['', 'Slab', 'Acceptabil', 'Bine', 'Foarte bine', 'Excelent'],
   ratingRequired: 'Alege o notă de la 1 la 5.',
-  commentTooShort: 'Scrie cel puțin 30 de caractere.',
-  commentTooLong: 'Comentariul poate avea cel mult 1000 de caractere.',
+  commentTooShort: (length: number, min: number) =>
+    `Mai scrie cel puțin ${WRITE_REVIEW_CHARACTERS(min - length)} (${length}/${min}). Spune ce ți-a fost util concret.`,
+  commentTooLong: (length: number, max: number) =>
+    `Ai depășit limita cu ${WRITE_REVIEW_CHARACTERS(length - max)} (${length}/${max}). Scurtează comentariul.`,
   consentRequired: 'Confirmă că recenzia poate fi afișată.',
 } as const
 
@@ -130,3 +135,5 @@ export const UNAVAILABLE_TEXT = {
   text: 'Linkul poate fi greșit sau profilul a fost mutat.',
   back: 'Înapoi la căutare',
 } as const
+
+export const VERTICAL_ARROW_KEYS: readonly string[] = ['ArrowUp', 'ArrowDown']

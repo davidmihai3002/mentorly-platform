@@ -1,13 +1,18 @@
 import { SectionCard } from '@/components'
 import { cn } from 'cn'
 import { ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS } from '@/constants'
-import { DASHBOARD_TEXT, SECTION_IDS, UPCOMING_SESSIONS } from '../constants'
+import { DASHBOARD_TEXT, SECTION_IDS } from '../constants'
+import type { UpcomingSession } from '../types'
 
-export function UpcomingSessionsCard() {
+type UpcomingSessionsCardProps = {
+  sessions: readonly UpcomingSession[]
+}
+
+export function UpcomingSessionsCard({ sessions }: UpcomingSessionsCardProps) {
   return (
     <SectionCard title={DASHBOARD_TEXT.upcomingTitle}>
       <ul className="flex flex-col gap-3">
-        {UPCOMING_SESSIONS.map((session) => (
+        {sessions.map((session) => (
           <li
             key={session.when}
             className="flex flex-col gap-1 rounded-[12px] border border-border bg-background/60 px-3 py-2.5"

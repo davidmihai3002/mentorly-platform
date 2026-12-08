@@ -3,6 +3,7 @@ import { cn } from 'cn'
 import type { ReactNode } from 'react'
 import type { DirectoryMentor } from '@/types'
 import { BOOKING_CARD_CLASS, BOOKING_TAG_CLASS, BOOKING_TEXT } from '../constants'
+import { useBookedSlots } from '../hooks'
 import type { BookingSelection } from '../types'
 import { getSessionTopic, getTimeSlots } from '../utils'
 import { SlotList } from './SlotList'
@@ -23,7 +24,8 @@ export function SlotPanel({
   children,
 }: SlotPanelProps) {
   const date = parseIsoDate(selection.date)
-  const slots = date ? getTimeSlots(mentor, date) : []
+  const booked = useBookedSlots()
+  const slots = date ? getTimeSlots(mentor, date, booked) : []
   const slot = slots.find((candidate) => candidate.start === selection.start)
 
   return (

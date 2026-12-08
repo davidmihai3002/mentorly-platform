@@ -10,7 +10,7 @@ import {
   ROUTES,
 } from '@/constants'
 import { BOOKING_CARD_CLASS, MESSAGE_MAX_LENGTH, RESCHEDULE_TEXT } from '../constants'
-import { useBookingContext, useCheckoutState } from '../hooks'
+import { useBookedSlots, useBookingContext, useCheckoutState } from '../hooks'
 import type { BookingSelection } from '../types'
 import {
   buildBookingPath,
@@ -26,15 +26,17 @@ import { MonthCalendar } from './MonthCalendar'
 import { SlotPanel } from './SlotPanel'
 
 export function ReschedulePage() {
+  const booked = useBookedSlots()
   const checkout = useCheckoutState()
   const { mentor, selection: requested, previous } = useBookingContext()
   const selection =
-    mentor && requested && isSelectionBookable(mentor, requested)
+    mentor && requested && isSelectionBookable(mentor, requested, booked)
       ? requested
-      : mentor && findFirstBookable(mentor)
+      : mentor && findFirstBookable(mentor, booked)
   const navigate = useNavigate()
   const messageId = useId()
   const [isSameSlot, setIsSameSlot] = useState(false)
+  const [isConfirming, setIsConfirming] = useState(false)
   const previousDate = previous ? parseIsoDate(previous.date) : undefined
   const previousSlot = previous
     ? { start: previous.start, end: getSlotEnd(previous.start) }
@@ -53,13 +55,14 @@ export function ReschedulePage() {
   }
 
   function confirm() {
-    if (!mentor || !selection || !previous) return
+    if (isConfirming || !mentor || !selection || !previous) return
     if (selection.date === previous.date && selection.start === previous.start) {
       setIsSameSlot(true)
       return
     }
+    setIsConfirming(true)
     navigate(buildBookingPath(ROUTES.rescheduleConfirmed, mentor.id, selection, previous), {
-      state: checkout,
+      state: { ...checkout, isRescheduled: true },
       viewTransition: true,
     })
   }
@@ -76,7 +79,7 @@ export function ReschedulePage() {
         <MonthCalendar
           mentor={mentor}
           selectedDate={selection.date}
-          onSelect={(iso) => select({ date: iso, start: getFirstFreeStart(mentor, iso) })}
+          onSelect={(iso) => select({ date: iso, start: getFirstFreeStart(mentor, iso, booked) })}
         />
         <SlotPanel
           mentor={mentor}
@@ -92,6 +95,7 @@ export function ReschedulePage() {
           <button
             type="button"
             onClick={confirm}
+            disabled={isConfirming}
             className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS)}
           >
             {RESCHEDULE_TEXT.confirm}
