@@ -66,3 +66,10 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Sesiuni și istoric (cursant) | ![](tester-bugs-1/sesiuni-cursant-desktop.jpg)  | ![](tester-bugs-1/sesiuni-cursant-mobil.jpg)  |
 | Dashboard mentor             | ![](tester-bugs-1/dashboard-mentor-desktop.jpg) | ![](tester-bugs-1/dashboard-mentor-mobil.jpg) |
 | Recenzie – eroare comentariu | ![](tester-bugs-1/recenzie-eroare-desktop.jpg)  | ![](tester-bugs-1/recenzie-eroare-mobil.jpg)  |
+
+## Tester bugs round 2
+
+| Screen                                | Desktop                                                 | Mobile                                                |
+| ------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------- |
+| Home – logged in (SCRUM-360)          | ![](tester-bugs-2/home-logat-desktop.jpg)               | ![](tester-bugs-2/home-logat-mobil.jpg)               |
+| Test de potrivire – guest (SCRUM-367) | ![](tester-bugs-2/test-potrivire-vizitator-desktop.jpg) | ![](tester-bugs-2/test-potrivire-vizitator-mobil.jpg) |
