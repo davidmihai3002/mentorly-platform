@@ -46,9 +46,9 @@ export function CertificatesField({
         />
       </label>
       {count > 0 && (
-        <ul className="mt-1.5 space-y-1 pl-6">
+        <ul role="list" className="mt-1.5 space-y-1 pl-6">
           {fileNames.map((name) => (
-            <li key={name} className="truncate text-[11px] text-muted-foreground">
+            <li key={name} title={name} className="truncate text-[11px] text-muted-foreground">
               {name}
             </li>
           ))}
