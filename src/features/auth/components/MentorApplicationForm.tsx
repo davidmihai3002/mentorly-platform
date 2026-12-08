@@ -50,8 +50,8 @@ export function MentorApplicationForm({
       </div>
       <MentorDocumentsPanel
         cvFileName={application.cvFile?.name}
-        certificatesCount={application.certificates.length}
-        diplomasCount={application.diplomas.length}
+        certificateNames={application.certificates.map((file) => file.name)}
+        diplomaNames={application.diplomas.map((file) => file.name)}
         onCvSelect={application.selectCv}
         onCertificatesSelect={application.addCertificates}
         onDiplomasSelect={application.addDiplomas}
