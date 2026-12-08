@@ -6,8 +6,8 @@ import { CvUploadCard } from './CvUploadCard'
 
 type MentorDocumentsPanelProps = {
   cvFileName?: string
-  certificatesCount: number
-  diplomasCount: number
+  certificateNames: readonly string[]
+  diplomaNames: readonly string[]
   onCvSelect: (file: File) => void
   onCertificatesSelect: (files: File[]) => void
   onDiplomasSelect: (files: File[]) => void
@@ -19,8 +19,8 @@ type MentorDocumentsPanelProps = {
 
 export function MentorDocumentsPanel({
   cvFileName,
-  certificatesCount,
-  diplomasCount,
+  certificateNames,
+  diplomaNames,
   onCvSelect,
   onCertificatesSelect,
   onDiplomasSelect,
@@ -40,14 +40,14 @@ export function MentorDocumentsPanel({
       >
         <CertificatesField
           label={MENTOR_APPLICATION_TEXT.certificates}
-          count={certificatesCount}
+          fileNames={certificateNames}
           onSelect={onCertificatesSelect}
           inputRef={certificatesInputRef}
           describedById={describedById}
         />
         <CertificatesField
           label={MENTOR_APPLICATION_TEXT.diplomas}
-          count={diplomasCount}
+          fileNames={diplomaNames}
           onSelect={onDiplomasSelect}
           describedById={describedById}
         />

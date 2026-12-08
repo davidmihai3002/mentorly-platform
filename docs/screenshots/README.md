@@ -80,3 +80,9 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | ----------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------ |
 | Înregistrare – parolă fără literă mare (SCRUM-363)    | ![](tester-bugs-3/inregistrare-parola-desktop.jpg) | ![](tester-bugs-3/inregistrare-parola-mobil.jpg) |
 | Profil cursant – după salvare și navigare (SCRUM-345) | ![](tester-bugs-3/profil-dupa-salvare-desktop.jpg) | ![](tester-bugs-3/profil-dupa-salvare-mobil.jpg) |
+
+## Tester bugs round 4
+
+| Screen                                            | Desktop                                                  | Mobile                                                 |
+| ------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| Aplicare mentor – documente încărcate (SCRUM-374) | ![](tester-bugs-4/aplicare-mentor-documente-desktop.jpg) | ![](tester-bugs-4/aplicare-mentor-documente-mobil.jpg) |
