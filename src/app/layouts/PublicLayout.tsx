@@ -1,12 +1,12 @@
 import { Outlet } from 'react-router'
-import { GuestHeader, PageBackdrop, SiteFooter } from '@/components'
+import { AccountHeader, PageBackdrop, SiteFooter } from '@/components'
 import { MAIN_CONTENT_ID } from '@/constants'
 
 export function PublicLayout() {
   return (
     <div className="relative flex min-h-svh flex-col bg-background">
       <PageBackdrop />
-      <GuestHeader />
+      <AccountHeader />
       <main
         id={MAIN_CONTENT_ID}
         tabIndex={-1}

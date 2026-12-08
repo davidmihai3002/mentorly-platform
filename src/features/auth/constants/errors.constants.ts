@@ -4,6 +4,7 @@ export const AUTH_ERRORS = {
   passwordsDiffer: 'Parolele nu coincid.',
   passwordMin: 'Parola trebuie să aibă cel puțin 8 caractere.',
   passwordLetter: 'Parola trebuie să conțină cel puțin o literă.',
+  passwordUppercase: 'Parola trebuie să conțină cel puțin o literă mare.',
   passwordDigit: 'Parola trebuie să conțină cel puțin o cifră.',
   passwordMax: 'Parola este prea lungă.',
   emailRequired: 'Introdu adresa de email.',

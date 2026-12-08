@@ -1,4 +1,4 @@
-import { API_URL } from '@/constants'
+import { API_TIMEOUT_MS, API_URL } from '@/constants'
 import { endSession, getAccessToken, setAccessToken } from './accessToken'
 import { ApiError } from './ApiError'
 import type { AuthResponse } from './auth.types'
@@ -24,6 +24,7 @@ function send(path: string, { method = 'GET', body }: RequestOptions): Promise<R
     method,
     headers,
     credentials: 'include',
+    signal: AbortSignal.timeout(API_TIMEOUT_MS),
     body: body === undefined ? undefined : JSON.stringify(body),
   })
 }

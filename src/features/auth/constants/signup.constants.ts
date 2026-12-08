@@ -13,7 +13,7 @@ export const SIGNUP_TEXT = {
   emailPlaceholder: 'exemplu@email.ro',
   passwordLabel: 'Parolă',
   passwordPlaceholder: 'Creează o parolă',
-  passwordHelper: 'Minimum 8 caractere, o literă și o cifră.',
+  passwordHelper: 'Minimum 8 caractere, o literă mare și o cifră.',
   confirmPasswordLabel: 'Confirmă parola',
   confirmPasswordPlaceholder: 'Reintrodu parola',
   birthDateLabel: 'Data nașterii',
