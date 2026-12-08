@@ -4,14 +4,18 @@ import { useForm } from 'react-hook-form'
 import { useSession } from '@/session'
 import { INITIAL_STUDENT } from '../constants'
 import { studentSchema } from '../schemas'
+import { getSavedDetails, saveDetails } from '../store'
 import type { StudentDetails } from '../types'
 
 export function useStudentProfile() {
   const { user } = useSession()
-  const [details, setDetails] = useState<StudentDetails>(() => ({
-    ...INITIAL_STUDENT,
-    fullName: user ? `${user.firstName} ${user.lastName}` : '',
-  }))
+  const [details, setDetails] = useState<StudentDetails>(
+    () =>
+      (user && getSavedDetails(user.id)) ?? {
+        ...INITIAL_STUDENT,
+        fullName: user ? `${user.firstName} ${user.lastName}` : '',
+      },
+  )
   const [isEditing, setIsEditing] = useState(false)
   const [isSaved, setIsSaved] = useState(false)
   const [hasClosedEditor, setHasClosedEditor] = useState(false)
@@ -34,6 +38,7 @@ export function useStudentProfile() {
   }
 
   const save = form.handleSubmit((values) => {
+    if (user) saveDetails(user.id, values)
     setDetails(values)
     setHasClosedEditor(true)
     setIsEditing(false)
