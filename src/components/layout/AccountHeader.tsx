@@ -8,7 +8,15 @@ import { PublicNavLinks } from './PublicNavLinks'
 import { SiteHeader } from './SiteHeader'
 
 export function AccountHeader() {
-  const { user } = useSession()
+  const { user, status } = useSession()
+  if (status === 'loading') {
+    return (
+      <SiteHeader>
+        <PublicNavLinks />
+        <div className="flex items-center gap-1" />
+      </SiteHeader>
+    )
+  }
   if (!user) return <GuestHeader />
 
   const homePath = getAccountHome(user.role)
