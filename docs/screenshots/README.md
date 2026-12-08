@@ -66,3 +66,9 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Sesiuni și istoric (cursant) | ![](tester-bugs-1/sesiuni-cursant-desktop.jpg)  | ![](tester-bugs-1/sesiuni-cursant-mobil.jpg)  |
 | Dashboard mentor             | ![](tester-bugs-1/dashboard-mentor-desktop.jpg) | ![](tester-bugs-1/dashboard-mentor-mobil.jpg) |
 | Recenzie – eroare comentariu | ![](tester-bugs-1/recenzie-eroare-desktop.jpg)  | ![](tester-bugs-1/recenzie-eroare-mobil.jpg)  |
+
+## Tester bugs round 4
+
+| Screen                                            | Desktop                                                  | Mobile                                                 |
+| ------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| Aplicare mentor – documente încărcate (SCRUM-374) | ![](tester-bugs-4/aplicare-mentor-documente-desktop.jpg) | ![](tester-bugs-4/aplicare-mentor-documente-mobil.jpg) |
