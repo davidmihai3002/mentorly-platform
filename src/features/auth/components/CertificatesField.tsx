@@ -46,9 +46,13 @@ export function CertificatesField({
         />
       </label>
       {count > 0 && (
-        <ul role="list" className="mt-1.5 space-y-1 pl-6">
-          {fileNames.map((name) => (
-            <li key={name} title={name} className="truncate text-[11px] text-muted-foreground">
+        <ul role="list" aria-label={label} className="mt-1.5 space-y-1 pl-6">
+          {fileNames.map((name, index) => (
+            <li
+              key={`${name}-${index}`}
+              title={name}
+              className="truncate text-[11px] text-muted-foreground"
+            >
               {name}
             </li>
           ))}
