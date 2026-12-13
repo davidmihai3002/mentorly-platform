@@ -17,14 +17,14 @@ export function HomePage() {
       aria-labelledby="home-title"
       className={cn(
         LAYOUT_CONTAINER_CLASS,
-        'grid flex-1 content-center items-center gap-10 py-10 lg:min-h-[494px] lg:grid-cols-[427px_1fr] lg:items-start lg:gap-6 xl:max-w-[1280px] xl:grid-cols-[minmax(0,560px)_minmax(0,1fr)] xl:items-center xl:gap-12 xl:pt-[4svh] xl:pb-[10svh]',
+        'grid flex-1 items-center gap-10 py-10 lg:min-h-[494px] lg:grid-cols-[427px_1fr] lg:items-start lg:gap-6 lg:py-0 xl:max-w-none xl:grid-cols-[minmax(0,min(640px,40vw))_minmax(0,1fr)] xl:content-center xl:items-center xl:gap-12 xl:pt-[4svh] xl:pr-20 xl:pb-[10svh] xl:pl-[calc((100%-1024px)/2+5rem)]',
       )}
     >
       <title>{HOME_TEXT.pageTitle}</title>
       <div className="lg:pt-[11px] xl:pt-0">
         <h1
           id="home-title"
-          className="max-w-[427px] text-[clamp(2.25rem,6vw,3rem)] xl:max-w-[560px] xl:text-[clamp(3rem,3.7vw,4.5rem)] leading-[0.99] font-bold tracking-[-1.3px] text-foreground"
+          className="max-w-[427px] text-[clamp(2.25rem,6vw,3rem)] xl:max-w-none xl:text-[clamp(3rem,3.7vw,3.75rem)] leading-[0.99] font-bold tracking-[-1.3px] text-foreground"
         >
           {HOME_TEXT.titleStart} <span className="text-highlight">{HOME_TEXT.titleAccent}</span>
         </h1>
@@ -46,7 +46,7 @@ export function HomePage() {
           </AppLink>
         </div>
       </div>
-      <HeroIllustration className="mx-auto w-full max-w-[460px] lg:mt-6 lg:max-w-none xl:mt-0 xl:-mr-10 xl:h-[clamp(420px,62svh,680px)] xl:w-auto xl:justify-self-end" />
+      <HeroIllustration className="mx-auto w-full max-w-[460px] lg:mt-6 lg:max-w-none xl:mt-0 xl:h-auto xl:max-h-[clamp(360px,62svh,680px)] xl:justify-self-end" />
     </section>
   )
 }
