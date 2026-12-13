@@ -3,6 +3,8 @@ import { generatePath } from 'react-router'
 import { ROUTES } from '@/constants'
 import type { Partner } from '../types'
 
+const SPONSORED_MENTOR_ID = 'mihai-popescu'
+
 export const PARTNERS_TEXT = {
   pageTitle: 'Parteneri – Mentorly',
   eyebrow: 'Creștem împreună',
@@ -34,7 +36,7 @@ export const PARTNERS: readonly Partner[] = [
     meta: 'Mentor susținut: Mihai Popescu',
     link: {
       label: 'Descoperă profilul mentorului',
-      to: generatePath(ROUTES.mentorProfile, { mentorId: 'mihai-popescu' }),
+      to: generatePath(ROUTES.mentorProfile, { mentorId: SPONSORED_MENTOR_ID }),
     },
   },
   {

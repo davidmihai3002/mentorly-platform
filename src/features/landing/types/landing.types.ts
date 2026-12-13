@@ -5,11 +5,10 @@ export type ArrowLinkInfo = {
   readonly text: string
 }
 
-export type ArrowLinkTarget = {
-  readonly label: string
-  readonly to?: string
-  readonly info?: ArrowLinkInfo
-}
+export type ArrowLinkTarget = { readonly label: string } & (
+  | { readonly to?: string; readonly info?: never }
+  | { readonly info: ArrowLinkInfo; readonly to?: never }
+)
 
 export type Benefit = {
   readonly id: string
