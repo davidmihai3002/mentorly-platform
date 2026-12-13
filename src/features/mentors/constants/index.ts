@@ -18,6 +18,7 @@ export {
 } from './search.constants'
 export {
   FILTER_TRIGGER_CLASS,
+  RESULTS_CONTROL_CLASS,
   PROFILE_CARD_CLASS,
   PROFILE_TAG_CLASS,
   SEARCH_PANEL_CLASS,

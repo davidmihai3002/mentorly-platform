@@ -11,7 +11,7 @@ export function GuestActions() {
         className={cn(
           buttonVariants({ variant: 'ghost' }),
           HEADER_GHOST_CLASS,
-          'hidden h-[33px] px-2 text-sm font-medium sm:inline-flex sm:px-3',
+          'hidden h-[33px] px-2 text-sm font-medium min-[360px]:inline-flex sm:px-3',
         )}
       >
         {SITE_TEXT.login}
