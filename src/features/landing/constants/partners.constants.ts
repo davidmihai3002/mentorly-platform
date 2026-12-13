@@ -1,5 +1,9 @@
 import { Layers, Orbit, Sprout } from 'lucide-react'
+import { generatePath } from 'react-router'
+import { ROUTES } from '@/constants'
 import type { Partner } from '../types'
+
+const SPONSORED_MENTOR_ID = 'mihai-popescu'
 
 export const PARTNERS_TEXT = {
   pageTitle: 'Parteneri – Mentorly',
@@ -30,7 +34,10 @@ export const PARTNERS: readonly Partner[] = [
     type: 'Sponsor mentorat',
     text: 'Susține timpul dedicat de mentori comunității de tehnologie și întâlnirile de orientare în carieră.',
     meta: 'Mentor susținut: Mihai Popescu',
-    link: { label: 'Descoperă profilul mentorului' },
+    link: {
+      label: 'Descoperă profilul mentorului',
+      to: generatePath(ROUTES.mentorProfile, { mentorId: SPONSORED_MENTOR_ID }),
+    },
   },
   {
     id: 'y',
@@ -39,7 +46,13 @@ export const PARTNERS: readonly Partner[] = [
     type: 'Partener educațional',
     text: 'Contribuie cu studii de caz, ateliere și feedback practic pentru portofoliile cursanților.',
     meta: 'Focus: ……….',
-    link: { label: 'Vezi inițiativele educaționale' },
+    link: {
+      label: 'Vezi inițiativele educaționale',
+      info: {
+        title: 'Inițiative educaționale',
+        text: 'Partenerul educațional contribuie cu studii de caz, ateliere și feedback pentru portofolii. Pagina detaliată a inițiativei nu este inclusă în prototip.',
+      },
+    },
   },
   {
     id: 'z',
@@ -48,6 +61,12 @@ export const PARTNERS: readonly Partner[] = [
     type: 'Partener comunitar',
     text: 'Ajută tinerii aflați la început de drum să descopere profesii și să își contureze primul plan de carieră.',
     meta: 'Focus: orientare și acces la învățare',
-    link: { label: 'Cunoaște programul de sprijin' },
+    link: {
+      label: 'Cunoaște programul de sprijin',
+      info: {
+        title: 'Program de sprijin',
+        text: 'Inițiativa comunitară susține orientarea și accesul la învățare. Acesta este un exemplu de parteneriat, nu un program cu înscriere reală.',
+      },
+    },
   },
 ]

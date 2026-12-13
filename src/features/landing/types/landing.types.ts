@@ -1,9 +1,14 @@
 import type { LucideIcon } from 'lucide-react'
 
-export type ArrowLinkTarget = {
-  readonly label: string
-  readonly to?: string
+export type ArrowLinkInfo = {
+  readonly title: string
+  readonly text: string
 }
+
+export type ArrowLinkTarget = { readonly label: string } & (
+  | { readonly to?: string; readonly info?: never }
+  | { readonly info: ArrowLinkInfo; readonly to?: never }
+)
 
 export type Benefit = {
   readonly id: string

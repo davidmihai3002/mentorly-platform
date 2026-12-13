@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { SEARCH_TEXT, SORT_OPTIONS } from '../constants'
+import { RESULTS_CONTROL_CLASS, SEARCH_TEXT, SORT_OPTIONS } from '../constants'
 import type { SortId, ViewId } from '../types'
 import { ViewToggle } from './ViewToggle'
 
@@ -25,7 +25,7 @@ export function ResultsToolbar({
       <p role="status" className="text-sm font-semibold tracking-[-0.02em] text-foreground">
         {SEARCH_TEXT.resultCount(count)}
       </p>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <label htmlFor={sortId} className="sr-only">
           {SEARCH_TEXT.sortLabel}
         </label>
@@ -38,7 +38,7 @@ export function ResultsToolbar({
                 'relevance',
             )
           }
-          className="h-7 rounded-[14px] border border-border bg-card px-2.5 text-[11px] text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none"
+          className={RESULTS_CONTROL_CLASS}
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>

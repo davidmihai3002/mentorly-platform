@@ -92,3 +92,11 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Screen                         | 1440 × 900                         | 1920 × 1080                        |
 | ------------------------------ | ---------------------------------- | ---------------------------------- |
 | Home – hero aliniat cu logo-ul | ![](landing/home-aliniat-1440.jpg) | ![](landing/home-aliniat-1920.jpg) |
+
+## Casian tickets – public pages
+
+| Screen                                                | Desktop                                               | Mobile                                              |
+| ----------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------- |
+| Ce este Mentorly – verificarea mentorilor (SCRUM-368) | ![](casian-1/ce-este-mentorly-verificare-desktop.jpg) | ![](casian-1/ce-este-mentorly-verificare-mobil.jpg) |
+| Parteneri – inițiative educaționale (SCRUM-366)       | ![](casian-1/parteneri-initiative-desktop.jpg)        | ![](casian-1/parteneri-initiative-mobil.jpg)        |
+| Mentori – sortare și vizualizare (SCRUM-375)          | ![](casian-1/mentori-controale-desktop.jpg)           | ![](casian-1/mentori-controale-mobil.jpg)           |
