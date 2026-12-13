@@ -86,3 +86,9 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Screen                                            | Desktop                                                  | Mobile                                                 |
 | ------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
 | Aplicare mentor – documente încărcate (SCRUM-374) | ![](tester-bugs-4/aplicare-mentor-documente-desktop.jpg) | ![](tester-bugs-4/aplicare-mentor-documente-mobil.jpg) |
+
+## Landing hero aligned with the header
+
+| Screen                         | 1440 × 900                         | 1920 × 1080                        |
+| ------------------------------ | ---------------------------------- | ---------------------------------- |
+| Home – hero aliniat cu logo-ul | ![](landing/home-aliniat-1440.jpg) | ![](landing/home-aliniat-1920.jpg) |
