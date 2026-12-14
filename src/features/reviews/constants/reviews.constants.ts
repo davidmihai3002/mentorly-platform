@@ -1,4 +1,4 @@
-import type { CriterionId, DetailedReview, ReviewFilterId, ReviewSortId } from '../types'
+import type { CriterionId, ReviewFilterId, ReviewSortId } from '../types'
 
 export const CRITERIA: readonly {
   readonly id: CriterionId
@@ -69,59 +69,6 @@ export const WRITE_REVIEW_TEXT = {
 } as const
 
 export const REVIEW_LIMITS = { minComment: 30, maxComment: 1000, maxStars: 5, pageSize: 2 } as const
-
-export const SAMPLE_REVIEWS: readonly DetailedReview[] = [
-  {
-    id: 'radu',
-    author: 'Radu S.',
-    date: 'Noiembrie 2026',
-    sortKey: 20261120,
-    rating: 5,
-    text: 'Mihai m-a ajutat să trec de la tutoriale la idei. Explică pe înțeles și am plecat cu pași concreți.',
-    scores: { clarity: 5, empathy: 5, structure: 5, usefulness: 5 },
-    helpfulCount: 3,
-  },
-  {
-    id: 'irina',
-    author: 'Irina T.',
-    date: 'Noiembrie 2026',
-    sortKey: 20261112,
-    rating: 5,
-    text: 'Feedback pe codul meu, oferit clar și răbdător. Acum pot explica singură alegerile de arhitectură.',
-    scores: { clarity: 5, empathy: 5, structure: 5, usefulness: 5 },
-    helpfulCount: 3,
-  },
-  {
-    id: 'andrei',
-    author: 'Andrei M.',
-    date: 'Octombrie 2026',
-    sortKey: 20261021,
-    rating: 4,
-    text: 'Sesiuni bine structurate. Aș fi vrut puțin mai mult timp pentru întrebări, dar am progresat vizibil.',
-    scores: { clarity: 5, empathy: 4, structure: 4, usefulness: 4 },
-    helpfulCount: 5,
-  },
-  {
-    id: 'diana',
-    author: 'Diana C.',
-    date: 'Octombrie 2026',
-    sortKey: 20261009,
-    rating: 5,
-    text: 'Am primit un plan realist pentru interviuri și feedback concret pe portofoliu.',
-    scores: { clarity: 5, empathy: 5, structure: 5, usefulness: 5 },
-    helpfulCount: 2,
-  },
-  {
-    id: 'vlad',
-    author: 'Vlad P.',
-    date: 'Septembrie 2026',
-    sortKey: 20260918,
-    rating: 4,
-    text: 'Explicații clare despre testare. Temele dintre sesiuni m-au ținut în ritm.',
-    scores: { clarity: 4, empathy: 5, structure: 4, usefulness: 5 },
-    helpfulCount: 1,
-  },
-]
 
 export const SUMMARY_SCORES: Readonly<Record<CriterionId, number>> = {
   clarity: 5,

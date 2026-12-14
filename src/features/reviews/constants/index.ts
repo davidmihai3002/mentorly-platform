@@ -2,9 +2,9 @@ export {
   CRITERIA,
   REVIEWS_PAGE_TEXT,
   REVIEW_LIMITS,
-  SAMPLE_REVIEWS,
   SUMMARY_SCORES,
   UNAVAILABLE_TEXT,
   VERTICAL_ARROW_KEYS,
   WRITE_REVIEW_TEXT,
 } from './reviews.constants'
+export { REVIEW_SEEDS, SAMPLE_REVIEWS_START } from './sampleReviews.constants'
