@@ -42,6 +42,7 @@ const WRITE_REVIEW_CHARACTERS = (count: number) =>
 
 export const WRITE_REVIEW_TEXT = {
   pageTitle: 'Scrie o recenzie – Mentorly',
+  anonymousAuthor: 'Cursant Mentorly',
   title: 'Cum a fost experiența ta?',
   subtitle: 'Feedbackul tău îi ajută pe alți cursanți să aleagă informat.',
   badge: 'Sesiune finalizată · Recenzie verificabilă',

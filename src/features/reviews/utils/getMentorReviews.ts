@@ -1,12 +1,9 @@
 import { addDays, formatMonthTitle } from '@/utils'
 import { REVIEW_LIMITS, REVIEW_SEEDS, SAMPLE_REVIEWS_START } from '../constants'
 import type { CriterionId, DetailedReview, ReviewSeed } from '../types'
+import { toSortKey } from './toSortKey'
 
 const DAYS_BETWEEN_REVIEWS = 6
-
-function toSortKey(date: Date): number {
-  return date.getFullYear() * 10_000 + (date.getMonth() + 1) * 100 + date.getDate()
-}
 
 function toScores(rating: number, index: number): Readonly<Record<CriterionId, number>> {
   if (rating === REVIEW_LIMITS.maxStars) {

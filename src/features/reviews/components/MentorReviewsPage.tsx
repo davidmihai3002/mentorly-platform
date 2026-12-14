@@ -5,6 +5,7 @@ import { generatePath, useLocation, useParams } from 'react-router'
 import { MENTOR_DIRECTORY, ROUNDED_BUTTON_CLASS, ROUNDED_OUTLINE_CLASS, ROUTES } from '@/constants'
 import { REVIEW_LIMITS, REVIEWS_PAGE_TEXT } from '../constants'
 import type { ReviewFilterId, ReviewSortId } from '../types'
+import { getPublishedReviews } from '../store'
 import { countByRating, getMentorReviews, selectReviews } from '../utils'
 import { ReviewFilters } from './ReviewFilters'
 import { ReviewItem } from './ReviewItem'
@@ -15,18 +16,21 @@ import { ReviewsUnavailable } from './ReviewsUnavailable'
 export function MentorReviewsPage() {
   const { mentorId } = useParams()
   const { state } = useLocation()
+  const isPublished = typeof state === 'object' && state !== null && 'published' in state
   const [filter, setFilter] = useState<ReviewFilterId>('all')
-  const [sort, setSort] = useState<ReviewSortId>('helpful')
+  const [sort, setSort] = useState<ReviewSortId>(isPublished ? 'recent' : 'helpful')
   const [visibleCount, setVisibleCount] = useState<number>(REVIEW_LIMITS.pageSize)
   const mentor = MENTOR_DIRECTORY.find((candidate) => candidate.id === mentorId)
 
   if (!mentor) return <ReviewsUnavailable />
 
   const firstName = getFirstName(mentor.name)
-  const mentorReviews = getMentorReviews(mentor.reputation?.reviewCount)
+  const mentorReviews = [
+    ...getPublishedReviews(mentor.id),
+    ...getMentorReviews(mentor.reputation?.reviewCount),
+  ]
   const reviews = selectReviews(mentorReviews, filter, sort)
   const visible = reviews.slice(0, visibleCount)
-  const isPublished = typeof state === 'object' && state !== null && 'published' in state
 
   function changeFilter(next: ReviewFilterId) {
     setFilter(next)

@@ -1,3 +1,5 @@
+export { formatReviewAuthor } from './formatReviewAuthor'
 export { getMentorReviews } from './getMentorReviews'
 export { countByRating, selectReviews } from './selectReviews'
 export { textLength } from './textLength'
+export { toPublishedReview } from './toPublishedReview'
