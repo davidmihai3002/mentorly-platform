@@ -108,3 +108,10 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Recenzii – toate recenziile, cele mai utile (SCRUM-369) | ![](casian-2/recenzii-toate-desktop.jpg)     | ![](casian-2/recenzii-toate-mobil.jpg)     |
 | Recenzie publicată – apare prima (SCRUM-349)            | ![](casian-2/recenzie-publicata-desktop.jpg) | ![](casian-2/recenzie-publicata-mobil.jpg) |
 | Evaluare rapidă – o singură dată (SCRUM-349)            | ![](casian-2/evaluare-rapida-desktop.jpg)    | ![](casian-2/evaluare-rapida-mobil.jpg)    |
+
+## Casian tickets – student account
+
+| Screen                                                   | Desktop                                     | Mobile                                    |
+| -------------------------------------------------------- | ------------------------------------------- | ----------------------------------------- |
+| Deschide grupul – opens the group's projects (SCRUM-373) | ![](casian-3/deschide-grupul-desktop.jpg)   | ![](casian-3/deschide-grupul-mobil.jpg)   |
+| Proiectele mele – feedback with its version (SCRUM-372)  | ![](casian-3/proiecte-feedback-desktop.jpg) | ![](casian-3/proiecte-feedback-mobil.jpg) |
