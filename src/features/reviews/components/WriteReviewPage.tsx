@@ -9,8 +9,12 @@ import {
   ROUNDED_PRIMARY_CLASS,
   ROUTES,
 } from '@/constants'
+import { useSession } from '@/session'
+import { nowInTimeZone } from '@/utils'
 import { CRITERIA, REVIEW_LIMITS, WRITE_REVIEW_TEXT } from '../constants'
 import { useReviewForm } from '../hooks'
+import { publishReview } from '../store'
+import { formatReviewAuthor, toPublishedReview } from '../utils'
 import { ReviewPageHeader } from './ReviewPageHeader'
 import { ReviewsUnavailable } from './ReviewsUnavailable'
 import { StarRatingInput } from './StarRatingInput'
@@ -18,6 +22,7 @@ import { StarRatingInput } from './StarRatingInput'
 export function WriteReviewPage() {
   const { mentorId } = useParams()
   const navigate = useNavigate()
+  const { user } = useSession()
   const commentId = useId()
   const commentHintId = useId()
   const commentErrorId = useId()
@@ -26,13 +31,16 @@ export function WriteReviewPage() {
   const reviewsPath = mentor
     ? generatePath(ROUTES.mentorReviews, { mentorId: mentor.id })
     : ROUTES.mentors
-  const { form, submit } = useReviewForm(() =>
-    navigate(reviewsPath, { state: { published: true }, viewTransition: true }),
-  )
+  const { form, submit } = useReviewForm((values) => {
+    if (mentor) {
+      publishReview(mentor.id, toPublishedReview(values, formatReviewAuthor(user), nowInTimeZone()))
+    }
+    navigate(reviewsPath, { state: { published: true }, viewTransition: true })
+  })
 
   if (!mentor) return <ReviewsUnavailable />
 
-  const { errors } = form.formState
+  const { errors, isSubmitting, isSubmitSuccessful } = form.formState
   const overall = Number(form.watch('overall'))
   const commentDescription = errors.comment ? `${commentHintId} ${commentErrorId}` : commentHintId
 
@@ -155,7 +163,11 @@ export function WriteReviewPage() {
           >
             {WRITE_REVIEW_TEXT.cancel}
           </AppLink>
-          <button type="submit" className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS)}>
+          <button
+            type="submit"
+            disabled={isSubmitting || isSubmitSuccessful}
+            className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS)}
+          >
             {WRITE_REVIEW_TEXT.publish}
           </button>
         </div>

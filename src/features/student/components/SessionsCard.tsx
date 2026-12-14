@@ -51,7 +51,12 @@ export function SessionsCard({ mentor }: SessionsCardProps) {
                 <p className={SESSION_TITLE_CLASS}>{session.title}</p>
               )}
               <p className="text-[11px] text-muted-foreground">{session.meta}</p>
-              {session.isRateable && <QuickRating sessionTitle={session.title} />}
+              {session.isRateable && (
+                <QuickRating
+                  sessionTitle={session.title}
+                  sessionKey={`${mentor.id}-${session.day}-${session.month}`}
+                />
+              )}
             </div>
           </li>
         ))}

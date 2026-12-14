@@ -38,7 +38,7 @@ export function ReviewItem({ review }: ReviewItemProps) {
         )}
       </p>
       <p className="flex flex-wrap items-center gap-1 text-[11px] text-muted-foreground">
-        {REVIEWS_PAGE_TEXT.meta} ·
+        {review.isOwn ? REVIEWS_PAGE_TEXT.ownMeta : REVIEWS_PAGE_TEXT.meta} ·
         <button
           type="button"
           aria-pressed={isHelpful}
