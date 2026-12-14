@@ -55,7 +55,7 @@ export const SAMPLE_PROJECTS: readonly Project[] = [
     id: 'reading-app',
     title: 'Aplicație de organizare a lecturilor',
     status: 'in-progress',
-    meta: 'Mentor: Mihai Popescu · Frontend & React · Termen: 3 decembrie 2026',
+    meta: 'Mentor: Mihai Popescu · Frontend & React · Termen: 3 decembrie 2026 · Versiunea 1 trimisă pe 14 noiembrie · Feedback primit',
     description:
       'Construiește lista de lecturi, integrează un API și adaugă teste pentru fluxurile principale.',
     stages: [

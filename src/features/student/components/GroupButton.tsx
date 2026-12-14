@@ -1,5 +1,5 @@
-import { DemoActionDialog } from '@/components'
-import { SITE_TEXT } from '@/constants'
+import { AppLink } from '@/components'
+import { ROUTES, SITE_TEXT } from '@/constants'
 import { GROUP_BUTTON_CLASS, STUDENT_PROFILE_TEXT } from '../constants'
 import { getSafeGroupUrl } from '../utils'
 
@@ -27,12 +27,8 @@ export function GroupButton({ url, describedBy }: GroupButtonProps) {
   }
 
   return (
-    <DemoActionDialog
-      trigger={
-        <button type="button" aria-describedby={describedBy} className={GROUP_BUTTON_CLASS}>
-          {STUDENT_PROFILE_TEXT.openGroup}
-        </button>
-      }
-    />
+    <AppLink to={ROUTES.projects} aria-describedby={describedBy} className={GROUP_BUTTON_CLASS}>
+      {STUDENT_PROFILE_TEXT.openGroup}
+    </AppLink>
   )
 }
