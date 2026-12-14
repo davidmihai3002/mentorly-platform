@@ -18,5 +18,6 @@ export function toPublishedReview(values: ReviewOutput, author: string, now: Dat
       usefulness: values.usefulness,
     },
     helpfulCount: 0,
+    isOwn: true,
   }
 }

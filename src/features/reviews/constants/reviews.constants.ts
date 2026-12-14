@@ -30,6 +30,7 @@ export const REVIEWS_PAGE_TEXT = {
   >,
   finished: 'Sesiune finalizată',
   meta: 'Mentorat Frontend · Recenzie ilustrativă',
+  ownMeta: 'Mentorat Frontend · Recenzia ta',
   helpful: (count: number) => `Utilă? Da (${count})`,
   loadMore: 'Încarcă mai multe recenzii',
   empty: 'Nu există recenzii pentru acest filtru.',

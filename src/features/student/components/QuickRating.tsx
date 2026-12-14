@@ -17,8 +17,7 @@ type QuickRatingProps = {
   sessionKey: string
 }
 
-const RATING_DONE_CLASS =
-  'text-[11px] font-medium text-success-foreground focus-visible:outline-none'
+const RATING_DONE_CLASS = 'text-xs font-medium text-success-foreground focus-visible:outline-none'
 
 export function QuickRating({ sessionTitle, sessionKey }: QuickRatingProps) {
   const [rating, setRating] = useState(() => getQuickRating(sessionKey))
@@ -37,7 +36,7 @@ export function QuickRating({ sessionTitle, sessionKey }: QuickRatingProps) {
 
   if (rating) {
     return (
-      <p ref={doneRef} tabIndex={-1} role="status" className={RATING_DONE_CLASS}>
+      <p ref={doneRef} tabIndex={-1} className={RATING_DONE_CLASS}>
         {STUDENT_PROFILE_TEXT.quickRatingDone(rating, QUICK_RATING_MAX)}
       </p>
     )
@@ -47,7 +46,6 @@ export function QuickRating({ sessionTitle, sessionKey }: QuickRatingProps) {
     <ChoiceDialog
       title={STUDENT_PROFILE_TEXT.quickRatingTitle}
       options={RATING_OPTIONS}
-      value={rating}
       cancelLabel={STUDENT_PROFILE_TEXT.quickRatingCancel}
       onChange={handleRate}
       trigger={

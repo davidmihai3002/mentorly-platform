@@ -27,7 +27,7 @@ export function MentorReviewsPage() {
   const firstName = getFirstName(mentor.name)
   const mentorReviews = [
     ...getPublishedReviews(mentor.id),
-    ...getMentorReviews(mentor.reputation?.reviewCount),
+    ...getMentorReviews(MENTOR_DIRECTORY.indexOf(mentor), mentor.reputation?.reviewCount),
   ]
   const reviews = selectReviews(mentorReviews, filter, sort)
   const visible = reviews.slice(0, visibleCount)

@@ -4,6 +4,7 @@ import type { CriterionId, DetailedReview, ReviewSeed } from '../types'
 import { toSortKey } from './toSortKey'
 
 const DAYS_BETWEEN_REVIEWS = 6
+const SEED_OFFSET_PER_MENTOR = 5
 
 function toScores(rating: number, index: number): Readonly<Record<CriterionId, number>> {
   if (rating === REVIEW_LIMITS.maxStars) {
@@ -30,8 +31,14 @@ function toReview(seed: ReviewSeed, index: number): DetailedReview {
   }
 }
 
+function rotateSeeds(mentorIndex: number): readonly ReviewSeed[] {
+  const offset = (Math.max(mentorIndex, 0) * SEED_OFFSET_PER_MENTOR) % REVIEW_SEEDS.length
+  return [...REVIEW_SEEDS.slice(offset), ...REVIEW_SEEDS.slice(0, offset)]
+}
+
 export function getMentorReviews(
+  mentorIndex: number,
   reviewCount: number = REVIEW_SEEDS.length,
 ): readonly DetailedReview[] {
-  return REVIEW_SEEDS.slice(0, reviewCount).map(toReview)
+  return rotateSeeds(mentorIndex).slice(0, reviewCount).map(toReview)
 }

@@ -9,6 +9,7 @@ export type DetailedReview = {
   readonly text: string
   readonly scores: Readonly<Record<CriterionId, number>>
   readonly helpfulCount: number
+  readonly isOwn?: boolean
 }
 
 export type ReviewFilterId = 'all' | '5' | '4'

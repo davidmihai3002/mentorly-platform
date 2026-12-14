@@ -100,3 +100,11 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Ce este Mentorly – verificarea mentorilor (SCRUM-368) | ![](casian-1/ce-este-mentorly-verificare-desktop.jpg) | ![](casian-1/ce-este-mentorly-verificare-mobil.jpg) |
 | Parteneri – inițiative educaționale (SCRUM-366)       | ![](casian-1/parteneri-initiative-desktop.jpg)        | ![](casian-1/parteneri-initiative-mobil.jpg)        |
 | Mentori – sortare și vizualizare (SCRUM-375)          | ![](casian-1/mentori-controale-desktop.jpg)           | ![](casian-1/mentori-controale-mobil.jpg)           |
+
+## Casian tickets – reviews and feedback
+
+| Screen                                                  | Desktop                                      | Mobile                                     |
+| ------------------------------------------------------- | -------------------------------------------- | ------------------------------------------ |
+| Recenzii – toate recenziile, cele mai utile (SCRUM-369) | ![](casian-2/recenzii-toate-desktop.jpg)     | ![](casian-2/recenzii-toate-mobil.jpg)     |
+| Recenzie publicată – apare prima (SCRUM-349)            | ![](casian-2/recenzie-publicata-desktop.jpg) | ![](casian-2/recenzie-publicata-mobil.jpg) |
+| Evaluare rapidă – o singură dată (SCRUM-349)            | ![](casian-2/evaluare-rapida-desktop.jpg)    | ![](casian-2/evaluare-rapida-mobil.jpg)    |
