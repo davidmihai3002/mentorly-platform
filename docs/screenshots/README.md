@@ -115,3 +115,12 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | -------------------------------------------------------- | ------------------------------------------- | ----------------------------------------- |
 | Deschide grupul – opens the group's projects (SCRUM-373) | ![](casian-3/deschide-grupul-desktop.jpg)   | ![](casian-3/deschide-grupul-mobil.jpg)   |
 | Proiectele mele – feedback with its version (SCRUM-372)  | ![](casian-3/proiecte-feedback-desktop.jpg) | ![](casian-3/proiecte-feedback-mobil.jpg) |
+
+## Loading and error components (SCRUM-340)
+
+| Screen                                        | Desktop                                  | Mobile                                  |
+| --------------------------------------------- | ---------------------------------------- | --------------------------------------- |
+| Spinner, butoane „Se încarcă…”, card skeleton | ![](loading-errors/loading-1440.jpg)     | ![](loading-errors/loading-375.jpg)     |
+| Câmp, alerte în pagină                        | ![](loading-errors/errors-1440.jpg)      | ![](loading-errors/errors-375.jpg)      |
+| Stare goală și eroare de pagină               | ![](loading-errors/page-states-1440.jpg) | ![](loading-errors/page-states-375.jpg) |
+| Notificări temporare (toast)                  | ![](loading-errors/toasts-1440.jpg)      | ![](loading-errors/toasts-375.jpg)      |

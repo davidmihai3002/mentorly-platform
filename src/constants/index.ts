@@ -14,7 +14,7 @@ export {
   MENTOR_TEXT,
   SAMPLE_MENTORS,
 } from './mentor.constants'
-export { COMPONENTS_PREVIEW_TEXT } from './preview.constants'
+export { COMPONENTS_PREVIEW_TEXT, FEEDBACK_PREVIEW_TEXT } from './preview.constants'
 export {
   LOCALE,
   SHORT_MONTH_NAMES,
@@ -39,3 +39,4 @@ export {
   TAG_CLASS,
   TEXT_LINK_CLASS,
 } from './styles.constants'
+export * from './feedback.constants'

@@ -22,3 +22,68 @@ export const COMPONENTS_PREVIEW_TEXT = {
     { value: 'weekend', label: 'Weekend' },
   ],
 } as const
+
+export const FEEDBACK_PREVIEW_TEXT = {
+  loadingTitle: 'Stări de încărcare',
+  spinnerLabel: 'Se încarcă',
+  skeletonTitle: 'Card mentor · se încarcă',
+  login: 'Intră în cont',
+  loggingIn: 'Se conectează…',
+  reset: 'Resetează',
+  saving: 'Se salvează…',
+  errorsTitle: 'Erori și confirmări',
+  emailLabel: 'Adresă de email',
+  emailPlaceholder: 'exemplu@email.ro',
+  emailInvalid: 'Adresa de email nu este validă. Exemplu: nume@email.ro',
+  emailValid: 'Email valid.',
+  alerts: [
+    {
+      variant: 'error',
+      title: 'Nu te-am putut autentifica',
+      description: 'Emailul sau parola sunt incorecte. Verifică datele sau resetează parola.',
+      action: 'Resetează parola →',
+    },
+    {
+      variant: 'warning',
+      title: 'Sesiunea expiră în 2 minute',
+      description: 'Salvează modificările ca să nu le pierzi.',
+      action: 'Rămân conectat →',
+    },
+    {
+      variant: 'success',
+      title: 'Modificările au fost salvate',
+      description: 'Profilul tău a fost actualizat.',
+    },
+    {
+      variant: 'info',
+      title: 'Plata se procesează',
+      description: 'Poate dura până la un minut. Îți trimitem confirmarea pe email.',
+    },
+  ],
+  toastsTitle: 'Notificări temporare',
+  showErrorToast: 'Arată eroare',
+  showSuccessToast: 'Arată confirmare',
+  errorToast: {
+    title: 'Nu am putut salva recenzia',
+    description: 'A apărut o problemă pe server. Textul tău e păstrat.',
+    action: 'Reîncearcă',
+  },
+  successToast: {
+    title: 'Rezervare confirmată',
+    description: 'Ți-am trimis detaliile pe email.',
+  },
+  pageStatesTitle: 'Stare goală și eroare de pagină',
+  emptyState: {
+    title: 'Nu am găsit mentori pentru filtrele alese',
+    description: 'Încearcă să elimini câteva filtre sau să cauți după alt domeniu.',
+    primary: 'Resetează filtrele',
+    secondary: 'Fă testul de potrivire',
+  },
+  errorState: {
+    title: 'Nu am putut încărca mentorii',
+    description:
+      'A apărut o eroare de partea noastră. Datele tale sunt în siguranță — încearcă din nou.',
+    primary: 'Reîncearcă',
+    secondary: 'Înapoi la Acasă',
+  },
+} as const
