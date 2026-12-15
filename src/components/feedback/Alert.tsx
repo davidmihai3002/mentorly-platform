@@ -28,7 +28,7 @@ export function Alert({ variant, title, description, action, onClose, className 
       <StateIcon variant={variant} className={cn('mt-0.5 size-5 shrink-0', styles.icon)} />
       <div className="min-w-0 flex-1">
         <p className={cn('text-sm font-semibold', styles.title)}>{title}</p>
-        {description && <p className="text-sm text-foreground">{description}</p>}
+        {description && <div className="text-sm text-foreground">{description}</div>}
         {action}
       </div>
       {onClose && <CloseButton onClick={onClose} />}

@@ -24,6 +24,7 @@ export function FormField({
   success,
   disabled,
   className,
+  'aria-describedby': describedBy,
   ...props
 }: FormFieldProps) {
   const inputId = useId()
@@ -41,12 +42,14 @@ export function FormField({
       </label>
       <div className="relative">
         <input
+          {...props}
           id={inputId}
           disabled={disabled}
           aria-invalid={error ? true : undefined}
-          aria-describedby={message ? messageId : undefined}
+          aria-describedby={
+            [describedBy, message && messageId].filter(Boolean).join(' ') || undefined
+          }
           className={cn(FIELD_INPUT_CLASS, state && FIELD_STATE_CLASSES[state])}
-          {...props}
         />
         {state && (
           <StateIcon

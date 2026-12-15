@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { MAX_TOASTS } from '@/constants'
 import type { StateVariant } from './feedback.styles'
 
 export type ToastInput = {
@@ -21,7 +22,7 @@ function emit(next: readonly ToastEntry[]) {
 
 export function showToast(toast: ToastInput): number {
   const id = nextId++
-  emit([...toasts, { ...toast, id }])
+  emit([...toasts, { ...toast, id }].slice(-MAX_TOASTS))
   return id
 }
 

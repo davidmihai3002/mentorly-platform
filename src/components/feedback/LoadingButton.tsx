@@ -34,12 +34,12 @@ export function LoadingButton({
 
   return (
     <button
+      {...props}
       type={type}
       aria-busy={isLoading || undefined}
       aria-disabled={isLoading || undefined}
       onClick={handleClick}
       className={cn(ROUNDED_BUTTON_CLASS, VARIANT_CLASSES[variant], STATE_CLASS, className)}
-      {...props}
     >
       <span className="grid">
         <span className={cn('col-start-1 row-start-1', isLoading && 'invisible')}>{children}</span>
@@ -52,6 +52,9 @@ export function LoadingButton({
           <Spinner size="sm" />
           {loadingLabel}
         </span>
+      </span>
+      <span role="status" className="sr-only">
+        {isLoading ? loadingLabel : ''}
       </span>
     </button>
   )

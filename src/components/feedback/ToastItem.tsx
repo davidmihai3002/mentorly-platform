@@ -12,7 +12,7 @@ type ToastItemProps = {
 
 export function ToastItem({ toast }: ToastItemProps) {
   const styles = STATE_VARIANTS[toast.variant]
-  const isPersistent = toast.variant === 'error' && Boolean(toast.action)
+  const isPersistent = Boolean(toast.action)
 
   useEffect(() => {
     if (isPersistent) return
