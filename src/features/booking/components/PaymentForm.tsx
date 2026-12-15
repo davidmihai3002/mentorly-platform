@@ -1,6 +1,8 @@
 import { cn } from 'cn'
 import type { ReactNode } from 'react'
-import { ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS } from '@/constants'
+import { LoadingButton } from '@/components'
+import { LOADING_DELAYS } from '@/constants'
+import { useDelayedFlag } from '@/hooks'
 import {
   BOOKING_CARD_CLASS,
   BOOKING_INPUT_CLASS,
@@ -11,15 +13,18 @@ import {
 import { usePaymentForm } from '../hooks'
 import type { CheckoutState } from '../types'
 import { PaymentField } from './PaymentField'
+import { PaymentProcessingOverlay } from './PaymentProcessingOverlay'
 
 type PaymentFormProps = {
   amount: number
   backLink: ReactNode
   onPaid: (details: CheckoutState) => void
+  onDeclined: () => void
 }
 
-export function PaymentForm({ amount, backLink, onPaid }: PaymentFormProps) {
-  const { form, submit, isProcessing } = usePaymentForm(onPaid)
+export function PaymentForm({ amount, backLink, onPaid, onDeclined }: PaymentFormProps) {
+  const { form, submit, isProcessing } = usePaymentForm(onPaid, onDeclined)
+  const isOverlayVisible = useDelayedFlag(isProcessing, LOADING_DELAYS.showAfterMs)
   const { errors } = form.formState
 
   return (
@@ -137,13 +142,10 @@ export function PaymentForm({ amount, backLink, onPaid }: PaymentFormProps) {
           </p>
         )}
       </div>
-      <button
-        type="submit"
-        disabled={isProcessing}
-        className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS, 'disabled:opacity-70')}
-      >
+      <LoadingButton type="submit" isLoading={isProcessing} loadingLabel={PAYMENT_TEXT.processing}>
         {PAYMENT_TEXT.pay(amount)}
-      </button>
+      </LoadingButton>
+      {isOverlayVisible && <PaymentProcessingOverlay />}
       <p className="text-[11px] text-muted-foreground">{PAYMENT_TEXT.cardNote}</p>
       {backLink}
     </form>

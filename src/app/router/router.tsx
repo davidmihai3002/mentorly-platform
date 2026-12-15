@@ -142,6 +142,10 @@ export const router = createBrowserRouter([
                 lazy: lazyPage(() => import('@/features/booking'), 'ConfirmationPage'),
               },
               {
+                path: ROUTES.bookingFailed,
+                lazy: lazyPage(() => import('@/features/booking'), 'PaymentFailedPage'),
+              },
+              {
                 path: ROUTES.reschedule,
                 lazy: lazyPage(() => import('@/features/booking'), 'ReschedulePage'),
               },
