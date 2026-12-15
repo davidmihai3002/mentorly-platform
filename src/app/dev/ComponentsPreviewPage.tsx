@@ -19,6 +19,8 @@ import {
   SAMPLE_MENTORS,
 } from '@/constants'
 import { ComponentsPreviewSection } from './ComponentsPreviewSection'
+import { ErrorPreview } from './ErrorPreview'
+import { LoadingPreview } from './LoadingPreview'
 
 const OPTION_VALUES = ['first', 'second'] as const
 
@@ -96,6 +98,9 @@ export function ComponentsPreviewPage() {
           ))}
         </OptionGroup>
       </ComponentsPreviewSection>
+
+      <LoadingPreview />
+      <ErrorPreview />
 
       <ComponentsPreviewSection title={TEXT.cardExamples}>
         <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
