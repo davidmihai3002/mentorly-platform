@@ -45,6 +45,7 @@ export const NOT_FOUND_TEXT = {
 
 export const SERVER_ERROR_TEXT = {
   pageTitle: 'Eroare – Mentorly',
+  supportCodePrefix: 'ERR-',
   title: 'Ceva n-a mers cum trebuia',
   subtitle: 'Am înregistrat problema și lucrăm la ea. Încearcă din nou peste câteva momente.',
   supportCode: 'Cod pentru suport:',

@@ -4,5 +4,12 @@ import { OfflinePage } from '../pages/OfflinePage'
 
 export function ContentOutlet() {
   const isOnline = useOnlineStatus()
-  return isOnline ? <Outlet /> : <OfflinePage />
+  return (
+    <>
+      <div className={isOnline ? 'contents' : 'hidden'}>
+        <Outlet />
+      </div>
+      {!isOnline && <OfflinePage />}
+    </>
+  )
 }

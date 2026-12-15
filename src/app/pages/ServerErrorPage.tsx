@@ -7,7 +7,7 @@ const SUPPORT_CODE_LENGTH = 4
 const SUPPORT_CODE_RADIX = 36
 
 function createSupportCode() {
-  return `ERR-${Date.now().toString(SUPPORT_CODE_RADIX).slice(-SUPPORT_CODE_LENGTH).toUpperCase()}`
+  return `${SERVER_ERROR_TEXT.supportCodePrefix}${Date.now().toString(SUPPORT_CODE_RADIX).slice(-SUPPORT_CODE_LENGTH).toUpperCase()}`
 }
 
 export function ServerErrorPage() {

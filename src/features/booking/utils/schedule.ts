@@ -148,7 +148,7 @@ export function isSlotTaken(
   booked: ReadonlySet<string> = NO_BOOKINGS,
 ): boolean {
   const date = parseIsoDate(selection.date)
-  if (!date) return false
+  if (!date || hasStarted(date, toMinutes(selection.start), new Date())) return false
   return getTimeSlots(mentor, date, booked).some(
     (slot) => slot.start === selection.start && slot.isBusy,
   )

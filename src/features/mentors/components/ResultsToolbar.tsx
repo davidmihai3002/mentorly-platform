@@ -32,7 +32,7 @@ export function ResultsToolbar({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p
-        role="status"
+        role={status === 'error' ? undefined : 'status'}
         className={cn(
           'inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.02em] text-foreground',
           status === 'error' && 'text-muted-foreground',

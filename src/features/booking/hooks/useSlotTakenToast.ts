@@ -1,9 +1,13 @@
-import { createElement, useEffect, useEffectEvent } from 'react'
+import { createElement, useEffect, useRef } from 'react'
 import { dismissToast, STATE_ACTION_CLASS, showToast } from '@/components'
 import { BOOKING_TEXT } from '../constants'
 
 export function useSlotTakenToast(takenStart: string | undefined, onShowFree: () => void) {
-  const handleShowFree = useEffectEvent(onShowFree)
+  const showFreeRef = useRef(onShowFree)
+
+  useEffect(() => {
+    showFreeRef.current = onShowFree
+  })
 
   useEffect(() => {
     if (!takenStart) return
@@ -17,7 +21,7 @@ export function useSlotTakenToast(takenStart: string | undefined, onShowFree: ()
           type: 'button',
           onClick: () => {
             dismissToast(id)
-            handleShowFree()
+            showFreeRef.current()
           },
           className: `${STATE_ACTION_CLASS} text-link`,
         },

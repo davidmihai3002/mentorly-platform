@@ -25,7 +25,6 @@ export const SEARCH_TEXT = {
   list: 'Listă',
   removeFilter: (label: string) => `Elimină filtrul ${label}`,
   activeFilters: 'Filtre active',
-  empty: 'Niciun mentor nu se potrivește filtrelor. Încearcă să elimini unul.',
   searching: 'Se caută mentori…',
   loadFailed: 'Rezultatele nu s-au putut încărca',
   emptyTitle: 'Nu am găsit mentori pentru filtrele alese',

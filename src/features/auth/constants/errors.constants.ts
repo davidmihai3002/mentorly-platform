@@ -1,5 +1,6 @@
 export const AUTH_ERRORS = {
-  passwordRequired: 'Introdu parola ca să continui.',
+  passwordRequired: 'Introdu parola.',
+  loginPasswordRequired: 'Introdu parola ca să continui.',
   confirmRequired: 'Confirmă parola.',
   passwordsDiffer: 'Parolele nu coincid.',
   passwordMin: 'Parola trebuie să aibă cel puțin 8 caractere.',
@@ -8,7 +9,8 @@ export const AUTH_ERRORS = {
   passwordDigit: 'Parola trebuie să conțină cel puțin o cifră.',
   passwordMax: 'Parola este prea lungă.',
   emailRequired: 'Introdu adresa de email.',
-  emailInvalid: 'Adresa de email nu este validă. Exemplu: nume@email.ro',
+  emailInvalid: 'Adresa de email nu este validă.',
+  loginEmailInvalid: 'Adresa de email nu este validă. Exemplu: nume@email.ro',
   firstNameRequired: 'Introdu prenumele.',
   lastNameRequired: 'Introdu numele.',
   birthDateRequired: 'Introdu data nașterii.',
