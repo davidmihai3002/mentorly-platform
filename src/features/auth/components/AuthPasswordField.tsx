@@ -8,6 +8,7 @@ import { AUTH_DENSITY_STYLES, AUTH_INPUT_BASE_CLASS, LOGIN_TEXT } from '../const
 import { usePasswordVisibility } from '../hooks'
 import type { AuthDensity } from '../types'
 import { AuthFieldError } from './AuthFieldError'
+import { AuthFieldIcon } from './AuthFieldIcon'
 
 type AuthPasswordFieldProps = {
   label?: string
@@ -62,7 +63,7 @@ export function AuthPasswordField({
           placeholder={placeholder}
           required
           autoComplete={autoComplete}
-          className={cn(AUTH_INPUT_BASE_CLASS, styles.input, 'pr-9')}
+          className={cn(AUTH_INPUT_BASE_CLASS, styles.input, error ? 'pr-16' : 'pr-9')}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           {...registration}
@@ -77,6 +78,7 @@ export function AuthPasswordField({
         >
           {isVisible ? <EyeIcon className="size-4" /> : <EyeOffIcon className="size-4" />}
         </Button>
+        {error && <AuthFieldIcon className="right-10" />}
       </div>
 
       {helperText && (

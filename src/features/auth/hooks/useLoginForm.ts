@@ -5,9 +5,10 @@ import { useLocation, useNavigate } from 'react-router'
 import { type AuthResponse, login } from '@/api'
 import { useSession } from '@/session'
 import { getAccountHome } from '@/utils'
+import { LOGIN_ERROR_TYPES } from '../constants'
 import { loginSchema } from '../schemas'
 import type { LoginFormInput, LoginFormOutput } from '../types'
-import { getLoginError, getRedirectPath } from '../utils'
+import { getLoginError, getRedirectPath, isInvalidCredentials } from '../utils'
 
 export function useLoginForm() {
   const navigate = useNavigate()
@@ -16,6 +17,7 @@ export function useLoginForm() {
   const form = useForm<LoginFormInput, unknown, LoginFormOutput>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
+    mode: 'onTouched',
   })
 
   useEffect(
@@ -34,7 +36,12 @@ export function useLoginForm() {
     try {
       auth = await login(values)
     } catch (error) {
-      form.setError('root', { message: getLoginError(error) })
+      form.setError('root', {
+        type: isInvalidCredentials(error)
+          ? LOGIN_ERROR_TYPES.credentials
+          : LOGIN_ERROR_TYPES.server,
+        message: getLoginError(error),
+      })
       form.setFocus('password')
       return
     }
