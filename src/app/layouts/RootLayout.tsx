@@ -1,5 +1,5 @@
 import { Outlet, ScrollRestoration } from 'react-router'
-import { SkipLink } from '@/components'
+import { SkipLink, Toaster } from '@/components'
 import { useFocusMainOnNavigate } from '../hooks'
 
 export function RootLayout() {
@@ -10,6 +10,7 @@ export function RootLayout() {
       <SkipLink />
       <ScrollRestoration />
       <Outlet />
+      <Toaster />
     </>
   )
 }
