@@ -5,10 +5,11 @@ import type { TimeSlot } from '../types'
 type SlotListProps = {
   slots: readonly TimeSlot[]
   selectedStart?: string
+  takenStart?: string
   onSelect: (start: string) => void
 }
 
-export function SlotList({ slots, selectedStart, onSelect }: SlotListProps) {
+export function SlotList({ slots, selectedStart, takenStart, onSelect }: SlotListProps) {
   if (slots.length === 0) {
     return <p className="text-sm text-muted-foreground">{BOOKING_TEXT.noSlots}</p>
   }
@@ -40,7 +41,9 @@ export function SlotList({ slots, selectedStart, onSelect }: SlotListProps) {
             className="hidden size-1.5 rounded-full bg-current peer-checked:inline-block"
           />
           {slot.start}–{slot.end}
-          {slot.isBusy && <span>· {BOOKING_TEXT.busy}</span>}
+          {slot.isBusy && (
+            <span>· {slot.start === takenStart ? BOOKING_TEXT.justBooked : BOOKING_TEXT.busy}</span>
+          )}
         </label>
       ))}
     </fieldset>

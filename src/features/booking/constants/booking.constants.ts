@@ -11,6 +11,12 @@ export const BOOKING_TEXT = {
   duration: '60 minute',
   chooseFromAvailable: 'Alege dintre intervalele disponibile.',
   busy: 'Ocupat',
+  justBooked: 'Tocmai rezervat',
+  noTimeSelected: 'Nicio oră selectată',
+  slotTakenTitle: (start: string) => `Ora ${start} tocmai a fost rezervată`,
+  slotTakenText:
+    'Alt cursant a confirmat înaintea ta. Alege altă oră — îți arătăm cele mai apropiate.',
+  slotTakenAction: 'Vezi alte ore libere',
   slotsLabel: 'Intervale orare',
   sessionWith: (mentor: string) => `Sesiune cu ${mentor}`,
   noSlots: 'Nu există intervale libere în această zi.',

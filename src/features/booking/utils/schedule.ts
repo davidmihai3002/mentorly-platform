@@ -141,3 +141,15 @@ export function getFirstFreeStart(
 export function getSlotEnd(start: string): string {
   return formatMinutes(toMinutes(start) + SLOT_MINUTES)
 }
+
+export function isSlotTaken(
+  mentor: DirectoryMentor,
+  selection: BookingSelection,
+  booked: ReadonlySet<string> = NO_BOOKINGS,
+): boolean {
+  const date = parseIsoDate(selection.date)
+  if (!date) return false
+  return getTimeSlots(mentor, date, booked).some(
+    (slot) => slot.start === selection.start && slot.isBusy,
+  )
+}

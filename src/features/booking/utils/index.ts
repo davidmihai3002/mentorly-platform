@@ -7,6 +7,7 @@ export {
   getTimeSlots,
   isBookableDay,
   isSelectionBookable,
+  isSlotTaken,
   parseSelection,
 } from './schedule'
 export { buildBookingPath } from './bookingPaths'
