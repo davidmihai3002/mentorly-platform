@@ -1,6 +1,6 @@
-import { Outlet } from 'react-router'
 import { AccountHeader, PageBackdrop, SiteFooter } from '@/components'
 import { MAIN_CONTENT_ID } from '@/constants'
+import { ContentOutlet } from './ContentOutlet'
 
 export function AuthLayout() {
   return (
@@ -12,7 +12,7 @@ export function AuthLayout() {
         tabIndex={-1}
         className="outline-none relative z-10 flex flex-1 items-center justify-center px-4 py-8"
       >
-        <Outlet />
+        <ContentOutlet />
       </main>
       <SiteFooter />
     </div>
