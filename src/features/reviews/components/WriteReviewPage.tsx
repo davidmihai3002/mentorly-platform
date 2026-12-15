@@ -1,7 +1,7 @@
 import { cn } from 'cn'
 import { useId } from 'react'
 import { generatePath, useNavigate, useParams } from 'react-router'
-import { AppLink } from '@/components'
+import { Alert, AppLink } from '@/components'
 import {
   MENTOR_DIRECTORY,
   ROUNDED_BUTTON_CLASS,
@@ -40,7 +40,8 @@ export function WriteReviewPage() {
 
   if (!mentor) return <ReviewsUnavailable />
 
-  const { errors, isSubmitting, isSubmitSuccessful } = form.formState
+  const { errors, isSubmitting, isSubmitSuccessful, submitCount } = form.formState
+  const hasSubmitErrors = submitCount > 0 && Object.keys(errors).length > 0
   const overall = Number(form.watch('overall'))
   const commentDescription = errors.comment ? `${commentHintId} ${commentErrorId}` : commentHintId
 
@@ -156,6 +157,13 @@ export function WriteReviewPage() {
             </p>
           )}
         </div>
+        {hasSubmitErrors && (
+          <Alert
+            variant="error"
+            title={WRITE_REVIEW_TEXT.submitErrorTitle}
+            description={WRITE_REVIEW_TEXT.submitErrorText}
+          />
+        )}
         <div className="grid gap-3 sm:grid-cols-2">
           <AppLink
             to={reviewsPath}

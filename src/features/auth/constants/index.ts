@@ -1,4 +1,4 @@
-export { LOGIN_TEXT } from './login.constants'
+export { LOGIN_ERROR_TYPES, LOGIN_TEXT } from './login.constants'
 export {
   GOOGLE_BUTTON_MAX_WIDTH,
   GOOGLE_BUTTON_OPTIONS,

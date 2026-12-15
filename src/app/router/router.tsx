@@ -3,6 +3,7 @@ import { ROUTES } from '@/constants'
 import { AuthLayout } from '../layouts/AuthLayout'
 import { PublicLayout } from '../layouts/PublicLayout'
 import { RootLayout } from '../layouts/RootLayout'
+import { RouteErrorPage } from '../pages/RouteErrorPage'
 import { RouteFallback } from '../pages/RouteFallback'
 import { lazyPage } from './lazyPage'
 import { RequireRole } from './RequireRole'
@@ -11,6 +12,7 @@ export const router = createBrowserRouter([
   {
     Component: RootLayout,
     HydrateFallback: RouteFallback,
+    ErrorBoundary: RouteErrorPage,
     children: [
       {
         Component: PublicLayout,
@@ -138,6 +140,10 @@ export const router = createBrowserRouter([
               {
                 path: ROUTES.bookingConfirmed,
                 lazy: lazyPage(() => import('@/features/booking'), 'ConfirmationPage'),
+              },
+              {
+                path: ROUTES.bookingFailed,
+                lazy: lazyPage(() => import('@/features/booking'), 'PaymentFailedPage'),
               },
               {
                 path: ROUTES.reschedule,

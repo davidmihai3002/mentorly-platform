@@ -12,6 +12,7 @@ type SlotPanelProps = {
   mentor: DirectoryMentor
   selection: BookingSelection
   onSelectStart: (start: string) => void
+  takenStart?: string
   footnote?: string
   children: ReactNode
 }
@@ -20,6 +21,7 @@ export function SlotPanel({
   mentor,
   selection,
   onSelectStart,
+  takenStart,
   footnote,
   children,
 }: SlotPanelProps) {
@@ -38,7 +40,15 @@ export function SlotPanel({
         <p className="text-xs text-muted-foreground">{BOOKING_TEXT.duration}</p>
         <p className="text-xs text-muted-foreground">{BOOKING_TEXT.chooseFromAvailable}</p>
       </div>
-      <SlotList slots={slots} selectedStart={selection.start} onSelect={onSelectStart} />
+      <SlotList
+        slots={slots}
+        selectedStart={takenStart ? undefined : selection.start}
+        takenStart={takenStart}
+        onSelect={onSelectStart}
+      />
+      {takenStart && (
+        <p className="text-sm font-semibold text-foreground">{BOOKING_TEXT.noTimeSelected}</p>
+      )}
       {date && slot && !slot.isBusy && (
         <p aria-live="polite" className="text-sm font-semibold text-link">
           {formatDayMonthYear(date)}

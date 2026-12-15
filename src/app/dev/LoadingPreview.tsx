@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { LoadingButton, MentorCardSkeleton, Spinner } from '@/components'
 import { FEEDBACK_PREVIEW_TEXT as TEXT } from '@/constants'
+import { MentorDashboardSkeleton } from '@/features/mentor-dashboard'
 import { ComponentsPreviewSection } from './ComponentsPreviewSection'
 
 const DEMO_LOADING_MS = 2000
@@ -55,6 +56,8 @@ export function LoadingPreview() {
         <MentorCardSkeleton />
         <MentorCardSkeleton variant="list" />
       </div>
+      <h3 className="text-base font-semibold text-foreground">{TEXT.dashboardSkeletonTitle}</h3>
+      <MentorDashboardSkeleton />
     </ComponentsPreviewSection>
   )
 }

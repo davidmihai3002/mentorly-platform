@@ -23,7 +23,14 @@ export {
   TIME_ZONE_TEXT,
 } from './locale.constants'
 export { BOOKING_PARAM_KEYS, LOGOUT_STATE, MAIN_CONTENT_ID, ROUTES } from './routes.constants'
-export { FOOTER_LINKS, NAV_LINKS, NOT_FOUND_TEXT, SITE_TEXT } from './site.constants'
+export {
+  FOOTER_LINKS,
+  NAV_LINKS,
+  NOT_FOUND_TEXT,
+  OFFLINE_TEXT,
+  SERVER_ERROR_TEXT,
+  SITE_TEXT,
+} from './site.constants'
 export {
   DIALOG_OUTLINE_CLASS,
   DIALOG_PRIMARY_CLASS,

@@ -1,7 +1,7 @@
-import { Outlet } from 'react-router'
 import { cn } from 'cn'
 import { AccountHeader, PageBackdrop, SiteFooter } from '@/components'
 import { LAYOUT_CONTAINER_CLASS, MAIN_CONTENT_ID } from '@/constants'
+import { ContentOutlet } from './ContentOutlet'
 
 export function AccountLayout() {
   return (
@@ -16,7 +16,7 @@ export function AccountLayout() {
           'relative z-10 flex flex-1 flex-col py-8 outline-none [view-transition-name:page-content]',
         )}
       >
-        <Outlet />
+        <ContentOutlet />
       </main>
       <SiteFooter />
     </div>

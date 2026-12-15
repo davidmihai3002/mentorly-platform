@@ -124,3 +124,21 @@ Generated with Playwright at 1024 px (desktop) and 360 px (mobile).
 | Câmp, alerte în pagină                        | ![](loading-errors/errors-1440.jpg)      | ![](loading-errors/errors-375.jpg)      |
 | Stare goală și eroare de pagină               | ![](loading-errors/page-states-1440.jpg) | ![](loading-errors/page-states-375.jpg) |
 | Notificări temporare (toast)                  | ![](loading-errors/toasts-1440.jpg)      | ![](loading-errors/toasts-375.jpg)      |
+
+## State screens (SCRUM-341)
+
+| Screen                               | Desktop                                               | Mobile                                              |
+| ------------------------------------ | ----------------------------------------------------- | --------------------------------------------------- |
+| Pagina 404                           | ![](state-screens/404-desktop.jpg)                    | ![](state-screens/404-mobil.jpg)                    |
+| Eroare de server (500)               | ![](state-screens/500-desktop.jpg)                    | ![](state-screens/500-mobil.jpg)                    |
+| Fără conexiune                       | ![](state-screens/offline-desktop.jpg)                | ![](state-screens/offline-mobil.jpg)                |
+| Căutare – se încarcă                 | ![](state-screens/cautare-se-incarca-desktop.jpg)     | ![](state-screens/cautare-se-incarca-mobil.jpg)     |
+| Căutare – fără rezultate             | ![](state-screens/cautare-fara-rezultate-desktop.jpg) | ![](state-screens/cautare-fara-rezultate-mobil.jpg) |
+| Căutare – eroare la încărcare        | ![](state-screens/cautare-eroare-desktop.jpg)         | ![](state-screens/cautare-eroare-mobil.jpg)         |
+| Dashboard mentor – se încarcă        | ![](state-screens/dashboard-se-incarca-desktop.jpg)   | ![](state-screens/dashboard-se-incarca-mobil.jpg)   |
+| Login – validare la ieșirea din câmp | ![](state-screens/login-validare-desktop.jpg)         | ![](state-screens/login-validare-mobil.jpg)         |
+| Login – se conectează                | ![](state-screens/login-se-conecteaza-desktop.jpg)    | ![](state-screens/login-se-conecteaza-mobil.jpg)    |
+| Login – date incorecte               | ![](state-screens/login-date-incorecte-desktop.jpg)   | ![](state-screens/login-date-incorecte-mobil.jpg)   |
+| Recenzie trimisă cu greșeli          | ![](state-screens/recenzie-eroare-desktop.jpg)        | ![](state-screens/recenzie-eroare-mobil.jpg)        |
+| Calendar – ora tocmai rezervată      | ![](state-screens/calendar-ora-ocupata-desktop.jpg)   | ![](state-screens/calendar-ora-ocupata-mobil.jpg)   |
+| Plată eșuată                         | ![](state-screens/plata-esuata-desktop.jpg)           | ![](state-screens/plata-esuata-mobil.jpg)           |

@@ -51,13 +51,20 @@ export function MentorSearchPage() {
         <section aria-label={SEARCH_TEXT.title} className="flex flex-col gap-4">
           <ResultsToolbar
             count={mentorSearch.results.length}
+            status={mentorSearch.status}
             sort={search.sort}
             view={search.view}
             onSortChange={mentorSearch.setSort}
             onViewChange={mentorSearch.setView}
           />
           <ActiveFilterChips filters={activeFilters} onRemove={mentorSearch.removeFilter} />
-          <MentorResults mentors={mentorSearch.results} view={search.view} />
+          <MentorResults
+            mentors={mentorSearch.results}
+            view={search.view}
+            status={mentorSearch.status}
+            onReset={mentorSearch.resetSearch}
+            onRetry={mentorSearch.retry}
+          />
         </section>
       </div>
     </div>

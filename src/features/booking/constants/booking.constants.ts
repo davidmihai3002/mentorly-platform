@@ -11,6 +11,12 @@ export const BOOKING_TEXT = {
   duration: '60 minute',
   chooseFromAvailable: 'Alege dintre intervalele disponibile.',
   busy: 'Ocupat',
+  justBooked: 'Tocmai rezervat',
+  noTimeSelected: 'Nicio oră selectată',
+  slotTakenTitle: (start: string) => `Ora ${start} tocmai a fost rezervată`,
+  slotTakenText:
+    'Alt cursant a confirmat înaintea ta. Alege altă oră — îți arătăm cele mai apropiate.',
+  slotTakenAction: 'Vezi alte ore libere',
   slotsLabel: 'Intervale orare',
   sessionWith: (mentor: string) => `Sesiune cu ${mentor}`,
   noSlots: 'Nu există intervale libere în această zi.',
@@ -68,6 +74,30 @@ export const PAYMENT_TEXT = {
   cardNote: 'Datele cardului sunt procesate de Stripe. Mentorly nu stochează numărul cardului.',
   backToSummary: 'Înapoi la sumar',
   terms: 'Accept Termenii și condițiile și politica de reprogramare a mentorului.',
+  processing: 'Se procesează plata…',
+  processingNote: 'Nu închide și nu reîncărca pagina. De obicei durează câteva secunde.',
+  processingSecure: 'Plată securizată prin Stripe',
+} as const
+
+export const DECLINED_TEST_CARD = '4000000000000002'
+
+export const PAYMENT_HOLD_MINUTES = 15
+
+export const PAYMENT_FAILED_TEXT = {
+  pageTitle: 'Plata nu a fost procesată – Mentorly',
+  title: 'Plata nu a fost procesată',
+  subtitle: `Nu ți-am retras niciun ban. Locul tău la sesiune e păstrat încă ${PAYMENT_HOLD_MINUTES} minute.`,
+  tag: (amount: number) => `Plată refuzată · ${formatLei(amount)}`,
+  heading: 'Banca a refuzat tranzacția',
+  reason:
+    'Motiv posibil: fonduri insuficiente, card expirat sau plată online dezactivată. Încearcă alt card sau contactează banca.',
+  hold: (time: string) => `Rezervare ML-2026-024 · păstrată până la ${time}`,
+  retry: 'Încearcă din nou plata',
+  otherCard: 'Folosește alt card',
+  blockedTitle: 'Vezi o sumă blocată în aplicația băncii?',
+  blockedText:
+    'Este doar o pre-autorizare și se deblochează automat în 1–3 zile lucrătoare. Pentru ajutor scrie-ne la Contact.',
+  reschedule: 'Ai nevoie de alt interval? Cere reprogramarea cu cel puțin 24 de ore înainte.',
 } as const
 
 export const CONFIRMATION_TEXT = {

@@ -1,10 +1,18 @@
+import { cn } from 'cn'
 import { useId } from 'react'
+import { Spinner } from '@/components'
 import { RESULTS_CONTROL_CLASS, SEARCH_TEXT, SORT_OPTIONS } from '../constants'
-import type { SortId, ViewId } from '../types'
+import type { SearchStatus, SortId, ViewId } from '../types'
 import { ViewToggle } from './ViewToggle'
+
+const STATUS_TEXT = {
+  loading: SEARCH_TEXT.searching,
+  error: SEARCH_TEXT.loadFailed,
+} as const
 
 type ResultsToolbarProps = {
   count: number
+  status: SearchStatus
   sort: SortId
   view: ViewId
   onSortChange: (sort: SortId) => void
@@ -13,6 +21,7 @@ type ResultsToolbarProps = {
 
 export function ResultsToolbar({
   count,
+  status,
   sort,
   view,
   onSortChange,
@@ -22,8 +31,15 @@ export function ResultsToolbar({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <p role="status" className="text-sm font-semibold tracking-[-0.02em] text-foreground">
-        {SEARCH_TEXT.resultCount(count)}
+      <p
+        role={status === 'error' ? undefined : 'status'}
+        className={cn(
+          'inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.02em] text-foreground',
+          status === 'error' && 'text-muted-foreground',
+        )}
+      >
+        {status === 'loading' && <Spinner size="sm" className="text-primary" />}
+        {status === 'ready' ? SEARCH_TEXT.resultCount(count) : STATUS_TEXT[status]}
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <label htmlFor={sortId} className="sr-only">

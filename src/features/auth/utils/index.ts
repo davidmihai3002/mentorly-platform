@@ -4,6 +4,7 @@ export {
   getLoginError,
   getSignupError,
   isAccountMissing,
+  isInvalidCredentials,
 } from './authErrors'
 export { getPasswordFieldState } from './getPasswordFieldState'
 export { getRedirectPath } from './getRedirectPath'

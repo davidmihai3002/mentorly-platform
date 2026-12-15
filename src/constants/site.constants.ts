@@ -37,8 +37,25 @@ export const FOOTER_LINKS = [
 
 export const NOT_FOUND_TEXT = {
   pageTitle: 'Pagină negăsită – Mentorly',
-  code: '404',
-  title: 'Pagina nu a fost găsită',
+  title: 'Pagina nu există (404)',
   subtitle: 'Linkul poate fi greșit sau pagina a fost mutată.',
-  backHome: 'Înapoi la pagina principală',
+  backHome: 'Mergi la Acasă',
+  findMentor: 'Caută un mentor',
+} as const
+
+export const SERVER_ERROR_TEXT = {
+  pageTitle: 'Eroare – Mentorly',
+  supportCodePrefix: 'ERR-',
+  title: 'Ceva n-a mers cum trebuia',
+  subtitle: 'Am înregistrat problema și lucrăm la ea. Încearcă din nou peste câteva momente.',
+  supportCode: 'Cod pentru suport:',
+  reload: 'Reîncarcă pagina',
+  backHome: 'Mergi la Acasă',
+} as const
+
+export const OFFLINE_TEXT = {
+  title: 'Nu ești conectat la internet',
+  subtitle:
+    'Verifică Wi-Fi-ul sau datele mobile. Pagina se reîncarcă automat când revine conexiunea.',
+  retry: 'Reîncearcă',
 } as const

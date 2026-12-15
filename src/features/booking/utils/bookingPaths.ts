@@ -8,6 +8,7 @@ type BookingRoute =
   | typeof ROUTES.bookingSummary
   | typeof ROUTES.bookingPayment
   | typeof ROUTES.bookingConfirmed
+  | typeof ROUTES.bookingFailed
   | typeof ROUTES.reschedule
   | typeof ROUTES.rescheduleConfirmed
 

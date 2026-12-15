@@ -15,6 +15,10 @@ function getStatus(error: unknown): number | null {
   return error instanceof ApiError ? error.status : null
 }
 
+export function isInvalidCredentials(error: unknown): boolean {
+  return getStatus(error) === 401
+}
+
 export function getLoginError(error: unknown): string {
   return getStatus(error) === 401 ? AUTH_ERRORS.invalidCredentials : AUTH_ERRORS.generic
 }

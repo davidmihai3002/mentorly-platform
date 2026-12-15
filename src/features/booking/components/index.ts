@@ -1,5 +1,6 @@
 export { BookingPage } from './BookingPage'
 export { ConfirmationPage } from './ConfirmationPage'
+export { PaymentFailedPage } from './PaymentFailedPage'
 export { PaymentPage } from './PaymentPage'
 export { RescheduleConfirmedPage } from './RescheduleConfirmedPage'
 export { ReschedulePage } from './ReschedulePage'

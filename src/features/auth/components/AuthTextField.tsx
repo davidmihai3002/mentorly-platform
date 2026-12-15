@@ -5,6 +5,7 @@ import { cn } from 'cn'
 import { AUTH_DENSITY_STYLES, AUTH_INPUT_BASE_CLASS } from '../constants'
 import type { AuthDensity } from '../types'
 import { AuthFieldError } from './AuthFieldError'
+import { AuthFieldIcon } from './AuthFieldIcon'
 
 type AuthTextFieldProps = {
   label: string
@@ -38,19 +39,22 @@ export function AuthTextField({
   return (
     <div className={cn('flex flex-col', styles.field)}>
       <Label htmlFor={fieldId}>{label}</Label>
-      <Input
-        id={fieldId}
-        type={type}
-        required
-        autoComplete={autoComplete}
-        autoCapitalize={type === 'email' ? 'none' : undefined}
-        spellCheck={type === 'email' ? false : undefined}
-        placeholder={placeholder}
-        className={cn(AUTH_INPUT_BASE_CLASS, styles.input)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-        {...registration}
-      />
+      <div className="relative">
+        <Input
+          id={fieldId}
+          type={type}
+          required
+          autoComplete={autoComplete}
+          autoCapitalize={type === 'email' ? 'none' : undefined}
+          spellCheck={type === 'email' ? false : undefined}
+          placeholder={placeholder}
+          className={cn(AUTH_INPUT_BASE_CLASS, styles.input, error && 'pr-9')}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          {...registration}
+        />
+        {error && <AuthFieldIcon className="right-3" />}
+      </div>
       {helperText && (
         <p id={helperId} className="text-xs text-muted-foreground">
           {helperText}

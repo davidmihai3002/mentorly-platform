@@ -25,6 +25,7 @@ export const ROUTES = {
   bookingSummary: '/cursant/rezervare/:mentorId/sumar',
   bookingPayment: '/cursant/rezervare/:mentorId/plata',
   bookingConfirmed: '/cursant/rezervare/:mentorId/confirmare',
+  bookingFailed: '/cursant/rezervare/:mentorId/plata-esuata',
   reschedule: '/cursant/rezervare/:mentorId/reprogramare',
   rescheduleConfirmed: '/cursant/rezervare/:mentorId/reprogramare/confirmata',
   mentor: '/mentor',

@@ -9,7 +9,7 @@ import {
 } from '@/constants'
 import { getMentorProfilePath } from '@/utils'
 import { BOOKING_TEXT } from '../constants'
-import { useBookedSlots, useBookingContext } from '../hooks'
+import { useBookedSlots, useBookingContext, useSlotTakenToast } from '../hooks'
 import type { BookingSelection } from '../types'
 import {
   buildBookingPath,
@@ -17,6 +17,7 @@ import {
   getFirstFreeStart,
   getSessionTopic,
   isSelectionBookable,
+  isSlotTaken,
 } from '../utils'
 import { BookingNotFound } from './BookingNotFound'
 import { BookingPageHeader } from './BookingPageHeader'
@@ -26,11 +27,15 @@ import { SlotPanel } from './SlotPanel'
 export function BookingPage() {
   const booked = useBookedSlots()
   const { mentor, selection: requested } = useBookingContext()
+  const takenStart =
+    mentor && requested && isSlotTaken(mentor, requested, booked) ? requested.start : undefined
   const selection =
-    mentor && requested && isSelectionBookable(mentor, requested, booked)
+    mentor && requested && (takenStart || isSelectionBookable(mentor, requested, booked))
       ? requested
       : mentor && findFirstBookable(mentor, booked)
   const navigate = useNavigate()
+
+  useSlotTakenToast(takenStart, handleShowFree)
 
   if (!mentor || !selection) return <BookingNotFound />
 
@@ -40,6 +45,11 @@ export function BookingPage() {
       replace: true,
       preventScrollReset: true,
     })
+  }
+
+  function handleShowFree() {
+    const free = mentor && findFirstBookable(mentor, booked)
+    if (free) select(free)
   }
 
   return (
@@ -59,13 +69,24 @@ export function BookingPage() {
           mentor={mentor}
           selection={selection}
           onSelectStart={(start) => select({ ...selection, start })}
+          takenStart={takenStart}
         >
-          <AppLink
-            to={buildBookingPath(ROUTES.bookingSummary, mentor.id, selection)}
-            className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS)}
-          >
-            {BOOKING_TEXT.continueToSummary}
-          </AppLink>
+          {takenStart ? (
+            <button
+              type="button"
+              disabled
+              className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS, 'disabled:opacity-45')}
+            >
+              {BOOKING_TEXT.continueToSummary}
+            </button>
+          ) : (
+            <AppLink
+              to={buildBookingPath(ROUTES.bookingSummary, mentor.id, selection)}
+              className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS)}
+            >
+              {BOOKING_TEXT.continueToSummary}
+            </AppLink>
+          )}
           <AppLink
             to={getMentorProfilePath(mentor.id)}
             className={cn(ROUNDED_BUTTON_CLASS, ROUNDED_OUTLINE_CLASS, 'text-sm')}

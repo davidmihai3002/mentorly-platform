@@ -57,6 +57,8 @@ export const WRITE_REVIEW_TEXT = {
     'Minimum 30 de caractere · Povestește concret ce te-a ajutat și ce poate fi îmbunătățit.',
   consent: 'Sunt de acord ca recenzia și numele meu afișat să apară pe profilul mentorului.',
   cancel: 'Renunță',
+  submitErrorTitle: 'Recenzia nu a fost trimisă',
+  submitErrorText: 'Corectează câmpul marcat cu roșu. Ce ai scris rămâne salvat.',
   publish: 'Publică recenzia',
   required: '*',
   starLabel: (value: number) => (value === 1 ? '1 stea' : `${value} stele`),

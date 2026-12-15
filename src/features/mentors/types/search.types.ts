@@ -8,6 +8,8 @@ export type SortId = 'relevance' | 'price-asc' | 'rating'
 
 export type ViewId = 'grid' | 'list'
 
+export type SearchStatus = 'loading' | 'error' | 'ready'
+
 export type MentorFilters = {
   readonly domain?: DomainFilterId
   readonly language?: MentorLanguage

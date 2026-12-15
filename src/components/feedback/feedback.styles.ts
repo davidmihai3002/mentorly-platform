@@ -1,3 +1,6 @@
+import { cn } from 'cn'
+import { ROUNDED_BUTTON_CLASS, ROUNDED_OUTLINE_CLASS, ROUNDED_PRIMARY_CLASS } from '@/constants'
+
 export const STATE_VARIANTS = {
   error: {
     box: 'border-state-error-border bg-state-error-soft',
@@ -30,6 +33,10 @@ export const STATE_VARIANTS = {
 } as const
 
 export type StateVariant = keyof typeof STATE_VARIANTS
+
+export const STATE_PRIMARY_BUTTON_CLASS = cn(ROUNDED_BUTTON_CLASS, ROUNDED_PRIMARY_CLASS)
+
+export const STATE_OUTLINE_BUTTON_CLASS = cn(ROUNDED_BUTTON_CLASS, ROUNDED_OUTLINE_CLASS)
 
 export const CLOSE_BUTTON_CLASS =
   'inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none'

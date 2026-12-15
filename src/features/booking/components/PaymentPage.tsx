@@ -33,6 +33,11 @@ export function PaymentPage() {
     })
   }
 
+  function handleDeclined() {
+    if (!mentor || !selection) return
+    navigate(buildBookingPath(ROUTES.bookingFailed, mentor.id, selection), { viewTransition: true })
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <title>{PAYMENT_TEXT.pageTitle}</title>
@@ -42,6 +47,7 @@ export function PaymentPage() {
         <PaymentForm
           amount={mentor.pricePerSession}
           onPaid={handlePaid}
+          onDeclined={handleDeclined}
           backLink={
             <AppLink
               to={buildBookingPath(ROUTES.bookingSummary, mentor.id, selection)}
