@@ -21,6 +21,7 @@ import {
 import { ComponentsPreviewSection } from './ComponentsPreviewSection'
 import { ErrorPreview } from './ErrorPreview'
 import { LoadingPreview } from './LoadingPreview'
+import { SearchStatesPreview } from './SearchStatesPreview'
 
 const OPTION_VALUES = ['first', 'second'] as const
 
@@ -101,6 +102,7 @@ export function ComponentsPreviewPage() {
 
       <LoadingPreview />
       <ErrorPreview />
+      <SearchStatesPreview />
 
       <ComponentsPreviewSection title={TEXT.cardExamples}>
         <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">

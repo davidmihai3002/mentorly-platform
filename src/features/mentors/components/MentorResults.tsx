@@ -4,23 +4,25 @@ import { MentorCard, MentorPreviewDialog } from '@/components'
 import type { DirectoryMentor, Mentor } from '@/types'
 import { getMentorProfilePath } from '@/utils'
 import { SEARCH_TEXT } from '../constants'
-import type { ViewId } from '../types'
+import type { SearchStatus, ViewId } from '../types'
 import { toSearchCard } from '../utils'
+import { ResultsSkeleton } from './ResultsSkeleton'
+import { SearchEmptyState } from './SearchEmptyState'
+import { SearchErrorState } from './SearchErrorState'
 
 type MentorResultsProps = {
   mentors: readonly DirectoryMentor[]
   view: ViewId
+  status: SearchStatus
+  onReset: () => void
+  onRetry: () => void
 }
 
-export function MentorResults({ mentors, view }: MentorResultsProps) {
+export function MentorResults({ mentors, view, status, onReset, onRetry }: MentorResultsProps) {
   const [previewMentor, setPreviewMentor] = useState<Mentor | null>(null)
-  if (mentors.length === 0) {
-    return (
-      <p className="rounded-[14px] bg-card p-6 text-sm text-muted-foreground">
-        {SEARCH_TEXT.empty}
-      </p>
-    )
-  }
+  if (status === 'loading') return <ResultsSkeleton view={view} />
+  if (status === 'error') return <SearchErrorState onRetry={onRetry} />
+  if (mentors.length === 0) return <SearchEmptyState onReset={onReset} />
 
   return (
     <>

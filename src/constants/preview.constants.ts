@@ -74,6 +74,13 @@ export const FEEDBACK_PREVIEW_TEXT = {
     description: 'Ți-am trimis detaliile pe email.',
   },
   pageStatesTitle: 'Stare goală și eroare de pagină',
+  searchStatesTitle: 'Căutare mentori · stări',
+  searchStatesLabel: 'Starea căutării',
+  searchStates: [
+    { value: 'loading', label: 'Se încarcă' },
+    { value: 'empty', label: 'Niciun rezultat' },
+    { value: 'error', label: 'Eroare' },
+  ],
   emptyState: {
     title: 'Nu am găsit mentori pentru filtrele alese',
     description: 'Încearcă să elimini câteva filtre sau să cauți după alt domeniu.',

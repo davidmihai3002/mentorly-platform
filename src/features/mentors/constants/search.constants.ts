@@ -26,6 +26,17 @@ export const SEARCH_TEXT = {
   removeFilter: (label: string) => `Elimină filtrul ${label}`,
   activeFilters: 'Filtre active',
   empty: 'Niciun mentor nu se potrivește filtrelor. Încearcă să elimini unul.',
+  searching: 'Se caută mentori…',
+  loadFailed: 'Rezultatele nu s-au putut încărca',
+  emptyTitle: 'Nu am găsit mentori pentru filtrele alese',
+  emptyText: 'Încearcă să elimini câteva filtre sau să cauți după alt domeniu.',
+  resetFilters: 'Resetează filtrele',
+  takeQuiz: 'Fă testul de potrivire',
+  errorTitle: 'Nu am putut încărca mentorii',
+  errorText:
+    'A apărut o eroare de partea noastră. Datele tale sunt în siguranță — încearcă din nou.',
+  retry: 'Reîncearcă',
+  backHome: 'Înapoi la Acasă',
   available: 'Disponibil',
 } as const
 
