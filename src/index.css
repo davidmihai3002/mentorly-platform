@@ -49,6 +49,8 @@
   --color-state-info-strong: var(--state-info-strong);
   --color-state-info-soft: var(--state-info-soft);
   --color-state-info-border: var(--state-info-border);
+  --color-skeleton: var(--skeleton);
+  --color-skeleton-highlight: var(--skeleton-highlight);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-highlight: var(--highlight);
@@ -170,6 +172,8 @@
   --state-info-strong: #074b9a;
   --state-info-soft: #eaf4fd;
   --state-info-border: #b9d8f7;
+  --skeleton: #e6edf5;
+  --skeleton-highlight: #f4f7fb;
 
   --success: #d1fae5;
   --success-foreground: #047857;

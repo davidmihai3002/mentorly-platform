@@ -39,3 +39,4 @@ export {
   TAG_CLASS,
   TEXT_LINK_CLASS,
 } from './styles.constants'
+export * from './feedback.constants'
