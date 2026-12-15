@@ -27,6 +27,7 @@ export const FEEDBACK_PREVIEW_TEXT = {
   loadingTitle: 'Stări de încărcare',
   spinnerLabel: 'Se încarcă',
   skeletonTitle: 'Card mentor · se încarcă',
+  dashboardSkeletonTitle: 'Dashboard mentor · se încarcă',
   login: 'Intră în cont',
   loggingIn: 'Se conectează…',
   reset: 'Resetează',

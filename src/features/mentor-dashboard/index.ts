@@ -1,1 +1,1 @@
-export { MentorDashboardPage } from './components'
+export { MentorDashboardPage, MentorDashboardSkeleton } from './components'
